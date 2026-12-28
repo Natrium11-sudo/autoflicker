@@ -97,7 +97,7 @@ public sealed class MainViewModel : INotifyPropertyChanged, IDisposable
 
     public string Language => Settings.Language;
 
-    public string Version => "1.0.0";
+    public string Version => typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.1.1";
 
     public ObservableCollection<SequenceStepVm> Steps { get; } = new();
 
