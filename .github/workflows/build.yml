@@ -63,12 +63,14 @@ jobs:
           $stderr = Join-Path $PWD "screenshot-error.txt"
           $process = Start-Process -FilePath $exe -ArgumentList @("--screenshots", $outDir) -PassThru `
             -RedirectStandardOutput $stdout -RedirectStandardError $stderr
-          if (-not $process.WaitForExit(180000)) {
-            $process.Kill()
-            throw "The app did not finish the screenshot mode in 3 minutes."
-          }
+          $exited = $process.WaitForExit(240000)
           if (Test-Path $stdout) { Get-Content $stdout }
           if (Test-Path $stderr) { Get-Content $stderr }
+          if (Test-Path (Join-Path $outDir "screenshot-error.log")) { Get-Content (Join-Path $outDir "screenshot-error.log") }
+          if (-not $exited) {
+            try { $process.Kill() } catch { }
+            throw "The app did not finish the screenshot mode in 4 minutes."
+          }
           if ($process.ExitCode -ne 0) { throw "The app exited with code $($process.ExitCode)." }
           $files = Get-ChildItem screenshots -Filter *.png
           if ($files.Count -lt 5) { throw "Only $($files.Count) screenshots were written." }

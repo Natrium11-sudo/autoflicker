@@ -11,6 +11,7 @@ namespace AutoFlicker.App;
 public partial class App : Application
 {
     private Mutex? _instanceMutex;
+    private static bool _headless;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -24,8 +25,20 @@ public partial class App : Application
             var folder = screenshotIndex + 1 < arguments.Length
                 ? arguments[screenshotIndex + 1]
                 : Path.Combine(AppContext.BaseDirectory, "screenshots");
-            ScreenshotService.Generate(folder);
-            Shutdown(0);
+            _headless = true;
+            StartScreenshotWatchdog(folder);
+            try
+            {
+                ScreenshotService.Generate(folder);
+                Console.Out.WriteLine("Screenshot mode finished. Files in: " + folder);
+                Console.Out.Flush();
+                Shutdown(0);
+            }
+            catch (Exception ex)
+            {
+                WriteHeadlessError(folder, ex);
+                Shutdown(1);
+            }
             return;
         }
 
@@ -47,8 +60,72 @@ public partial class App : Application
         window.Show();
     }
 
+    private static void StartScreenshotWatchdog(string folder)
+    {
+        var watchdog = new Thread(() =>
+        {
+            Thread.Sleep(150_000);
+            try
+            {
+                Console.Error.WriteLine("Screenshot mode did not finish within 150 seconds.");
+                Console.Error.Flush();
+                File.WriteAllText(Path.Combine(folder, "screenshot-error.log"), "Timeout: screenshot mode did not finish within 150 seconds." + Environment.NewLine);
+            }
+            catch (Exception)
+            {
+                // Nothing else to do.
+            }
+            Environment.Exit(2);
+        })
+        {
+            IsBackground = true,
+            Name = "ScreenshotWatchdog",
+        };
+        watchdog.Start();
+    }
+
+    private static void WriteHeadlessError(string folder, Exception ex)
+    {
+        try
+        {
+            Console.Error.WriteLine("Screenshot mode failed:");
+            Console.Error.WriteLine(ex);
+            Console.Error.Flush();
+        }
+        catch (Exception)
+        {
+            // Console may be gone.
+        }
+        try
+        {
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "screenshot-error.log"), ex.ToString() + Environment.NewLine);
+        }
+        catch (Exception)
+        {
+            // Nothing else to do.
+        }
+    }
+
     private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
+        if (_headless)
+        {
+            try
+            {
+                Console.Error.WriteLine("Unhandled exception in screenshot mode:");
+                Console.Error.WriteLine(e.Exception);
+                Console.Error.Flush();
+            }
+            catch (Exception)
+            {
+                // Console may be gone.
+            }
+            e.Handled = true;
+            Shutdown(1);
+            return;
+        }
+
         try
         {
             MessageBox.Show(e.Exception.Message, "AutoFlicker", MessageBoxButton.OK, MessageBoxImage.Warning);

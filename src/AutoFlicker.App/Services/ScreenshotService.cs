@@ -21,6 +21,8 @@ internal static class ScreenshotService
     public static void Generate(string folder)
     {
         Directory.CreateDirectory(folder);
+        Console.Out.WriteLine("Screenshot mode started. Output folder: " + folder);
+        Console.Out.Flush();
         RenderOptions.ProcessRenderMode = RenderMode.SoftwareOnly;
 
         var viewModel = new MainViewModel(new SettingsService(), systemIntegration: false);
@@ -54,6 +56,8 @@ internal static class ScreenshotService
 
     private static void Save(FrameworkElement root, MainViewModel viewModel, string themeId, string fileName, bool pro, string folder)
     {
+        Console.Out.WriteLine("Rendering " + fileName);
+        Console.Out.Flush();
         viewModel.ThemeId = themeId;
         viewModel.ApplyDemoState();
         viewModel.IsProTab = pro;
