@@ -60,8 +60,8 @@ jobs:
         shell: pwsh
         run: |
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer\autoflicker.iss"
-          if (-not (Test-Path "dist/AutoFlicker-Setup-1.1.1.exe")) { throw "The installer was not built" }
-          $setup = Get-Item "dist/AutoFlicker-Setup-1.1.1.exe"
+          if (-not (Test-Path "dist/AutoFlicker-Setup-1.1.2.exe")) { throw "The installer was not built" }
+          $setup = Get-Item "dist/AutoFlicker-Setup-1.1.2.exe"
           "Setup size: {0:N1} MB" -f ($setup.Length / 1MB)
 
       - name: Smoke test and screenshots
@@ -88,6 +88,20 @@ jobs:
           if ($files.Count -lt 5) { throw "Only $($files.Count) screenshots were written." }
           $files | ForEach-Object { "{0}: {1:N0} bytes" -f $_.Name, $_.Length }
 
+      - name: Verify release assets
+        shell: pwsh
+        run: |
+          $portable = "publish/AutoFlicker-Windows-x64.exe"
+          $installer = "dist/AutoFlicker-Setup-1.1.2.exe"
+          if (-not (Test-Path $portable)) { throw "Portable exe missing: $portable" }
+          if (-not (Test-Path $installer)) { throw "Installer missing: $installer" }
+          $portableItem = Get-Item $portable
+          $installerItem = Get-Item $installer
+          if ($portableItem.Length -lt 1MB) { throw "Portable exe too small" }
+          if ($installerItem.Length -lt 1MB) { throw "Installer too small" }
+          "Verified portable exe: {0:N0} bytes" -f $portableItem.Length
+          "Verified installer: {0:N0} bytes" -f $installerItem.Length
+
       - name: Upload portable exe
         uses: actions/upload-artifact@v4
         with:
@@ -99,7 +113,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AutoFlicker-Setup
-          path: dist/AutoFlicker-Setup-1.1.1.exe
+          path: dist/AutoFlicker-Setup-1.1.2.exe
           if-no-files-found: error
 
       - name: Upload screenshots
@@ -124,15 +138,15 @@ jobs:
             git push
           }
 
-      - name: Publish GitHub release v1.1.1
+      - name: Publish GitHub release v1.1.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.1
-          name: AutoFlicker 1.1.1
-          body_path: .github/release-notes-1.1.1.md
+          tag_name: v1.1.2
+          name: AutoFlicker 1.1.2
+          body_path: .github/release-notes-1.1.2.md
           files: |
-            dist/AutoFlicker-Setup-1.1.1.exe
+            dist/AutoFlicker-Setup-1.1.2.exe
             publish/AutoFlicker-Windows-x64.exe
           make_latest: true
           fail_on_unmatched_files: true

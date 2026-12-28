@@ -14,7 +14,7 @@
 
 | Weg | Datei | Was du machst |
 | --- | --- | --- |
-| **Installieren** | [AutoFlicker-Setup-1.1.1.exe](https://github.com/Natrium11-sudo/autoflicker/releases/download/v1.1.1/AutoFlicker-Setup-1.1.1.exe) | Installer starten, durchklicken, fertig. Startmenü-Eintrag und Desktop-Verknüpfung (abwählbar). Keine Admin-Rechte nötig. |
+| **Installieren** | [AutoFlicker-Setup-1.1.2.exe](https://github.com/Natrium11-sudo/autoflicker/releases/download/v1.1.2/AutoFlicker-Setup-1.1.2.exe) | Installer starten, durchklicken, fertig. Startmenü-Eintrag und Desktop-Verknüpfung (abwählbar). Keine Admin-Rechte nötig. |
 | **Portabel** | [AutoFlicker-Windows-x64.exe](https://github.com/Natrium11-sudo/autoflicker/releases/latest/download/AutoFlicker-Windows-x64.exe) | Doppelklick auf die Datei. Keine Installation, läuft auch vom USB-Stick. |
 
 **Deinstallieren:** Einstellungen → Apps → Installierte Apps → **AutoFlicker** → Deinstallieren. Deine Einstellungen unter `%APPDATA%\AutoFlicker` bleiben erhalten.
@@ -23,7 +23,7 @@
 
 ## Sofort loslegen
 
-1. **Herunterladen:** [Installer](https://github.com/Natrium11-sudo/autoflicker/releases/download/v1.1.1/AutoFlicker-Setup-1.1.1.exe) oder [portable EXE](https://github.com/Natrium11-sudo/autoflicker/releases/latest/download/AutoFlicker-Windows-x64.exe).
+1. **Herunterladen:** [Installer](https://github.com/Natrium11-sudo/autoflicker/releases/download/v1.1.2/AutoFlicker-Setup-1.1.2.exe) oder [portable EXE](https://github.com/Natrium11-sudo/autoflicker/releases/latest/download/AutoFlicker-Windows-x64.exe).
 2. **Starten:** Installer durchklicken oder die portable EXE doppelklicken. Fertig.
 3. **F6** drücken. Es klickt. Nochmal **F6** oder **F8** drücken. Es hört auf.
 
@@ -180,7 +180,7 @@ dotnet run --project src/AutoFlicker.App          # nur unter Windows
 dotnet publish src/AutoFlicker.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-Der Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) läuft auf `windows-latest`: Tests, Build, Installer mit Inno Setup, Smoke-Test (startet die EXE und rendert die Screenshots), Release mit beiden Dateien unter dem Tag `v1.1.1`.
+Der Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) läuft auf `windows-latest`: Tests, Build, Installer mit Inno Setup, Smoke-Test (startet die EXE und rendert die Screenshots), Release mit beiden Dateien unter dem Tag `v1.1.2`.
 
 Der Screenshot-Modus ist eingebaut: `AutoFlicker.exe --screenshots <ordner>` rendert die Oberfläche in allen Themes, ohne dass ein Desktop nötig ist.
 
