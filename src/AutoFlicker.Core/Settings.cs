@@ -51,7 +51,7 @@ public static class SettingsSerializer
         ReadCommentHandling = JsonCommentHandling.Skip,
     };
 
-    public static string ToJson(AppSettings settings) => JsonSerializer.Serialize(settings, Options);
+    public static string ToJson(AppSettings settings) => JsonSerializer.Serialize(Sanitize(settings), Options);
 
     public static string ToJson(Profile profile) => JsonSerializer.Serialize(profile, Options);
 
@@ -111,6 +111,10 @@ public static class SettingsSerializer
         if (!HotkeyParser.TryParse(settings.HotkeyStart, out _)) settings.HotkeyStart = "F6";
         if (!HotkeyParser.TryParse(settings.HotkeyPause, out _)) settings.HotkeyPause = "F7";
         if (!HotkeyParser.TryParse(settings.HotkeyEmergency, out _)) settings.HotkeyEmergency = "F8";
+        if (settings.WindowLeft is not { } left || !double.IsFinite(left)) settings.WindowLeft = null;
+        if (settings.WindowTop is not { } top || !double.IsFinite(top)) settings.WindowTop = null;
+        if (!double.IsFinite(settings.WindowWidth) || settings.WindowWidth < 0) settings.WindowWidth = 0;
+        if (!double.IsFinite(settings.WindowHeight) || settings.WindowHeight < 0) settings.WindowHeight = 0;
         return settings;
     }
 
