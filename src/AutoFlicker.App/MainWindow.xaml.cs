@@ -43,9 +43,8 @@ public partial class MainWindow : Window
 
     private void ApplySavedBounds()
     {
-        MinWidth = WindowPlacement.MinWidth;
-        MinHeight = WindowPlacement.MinHeight;
         var work = SystemParameters.WorkArea;
+        ApplyMinimumSize(work);
         var bounds = WindowPlacement.Fit(
             _viewModel.Settings.WindowLeft,
             _viewModel.Settings.WindowTop,
@@ -63,6 +62,7 @@ public partial class MainWindow : Window
     private void EnsureVisibleOnScreen()
     {
         var work = SystemParameters.WorkArea;
+        ApplyMinimumSize(work);
         var bounds = WindowPlacement.Fit(
             Left,
             Top,
@@ -74,6 +74,13 @@ public partial class MainWindow : Window
         Top = bounds.Top;
         Width = bounds.Width;
         Height = bounds.Height;
+    }
+
+    private void ApplyMinimumSize(Rect work)
+    {
+        // On very small or highly scaled screens the window must still fit.
+        MinWidth = Math.Min(WindowPlacement.MinWidth, work.Width);
+        MinHeight = Math.Min(WindowPlacement.MinHeight, work.Height);
     }
 
     private void ApplyRoundedCorners()
