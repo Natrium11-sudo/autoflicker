@@ -127,9 +127,9 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Minimize_Click(object sender, MouseButtonEventArgs e) => WindowState = WindowState.Minimized;
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
 
-    private void Close_Click(object sender, MouseButtonEventArgs e) => Close();
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
     {
