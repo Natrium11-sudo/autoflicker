@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   windows:
-    name: Windows build, tests, portable exe
+    name: Windows build, tests, portable exe, installer
     runs-on: windows-latest
 
     steps:
@@ -53,6 +53,17 @@ jobs:
           "EXE size: {0:N1} MB" -f ($file.Length / 1MB)
           Get-FileHash "publish/AutoFlicker-Windows-x64.exe" -Algorithm SHA256 | Format-List
 
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "installer\autoflicker.iss"
+          if (-not (Test-Path "dist/AutoFlicker-Setup-1.1.0.exe")) { throw "The installer was not built" }
+          $setup = Get-Item "dist/AutoFlicker-Setup-1.1.0.exe"
+          "Setup size: {0:N1} MB" -f ($setup.Length / 1MB)
+
       - name: Smoke test and screenshots
         continue-on-error: true
         shell: pwsh
@@ -84,6 +95,13 @@ jobs:
           path: publish/AutoFlicker-Windows-x64.exe
           if-no-files-found: error
 
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoFlicker-Setup
+          path: dist/AutoFlicker-Setup-1.1.0.exe
+          if-no-files-found: error
+
       - name: Upload screenshots
         uses: actions/upload-artifact@v4
         with:
@@ -106,13 +124,15 @@ jobs:
             git push
           }
 
-      - name: Publish GitHub release v1.0.0
+      - name: Publish GitHub release v1.1.0
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: AutoFlicker 1.0.0
-          body_path: .github/release-notes.md
-          files: publish/AutoFlicker-Windows-x64.exe
+          tag_name: v1.1.0
+          name: AutoFlicker 1.1.0
+          body_path: .github/release-notes-1.1.0.md
+          files: |
+            dist/AutoFlicker-Setup-1.1.0.exe
+            publish/AutoFlicker-Windows-x64.exe
           make_latest: true
           fail_on_unmatched_files: true

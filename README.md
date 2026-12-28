@@ -1,6 +1,6 @@
 # AutoFlicker
 
-**Der Klicker, der einfach klickt.** Ein Autoklicker für Windows 10 und 11: portable EXE, kein Setup, keine Admin-Rechte, kein Netzwerk.
+**Der Klicker, der einfach klickt.** Ein Autoklicker für Windows 10 und 11: portabel oder installiert, keine Admin-Rechte, kein Netzwerk.
 
 [![Release](https://img.shields.io/github/v/release/Natrium11-sudo/autoflicker?label=Download&color=8b7bff)](https://github.com/Natrium11-sudo/autoflicker/releases/latest)
 [![Lizenz](https://img.shields.io/badge/Lizenz-MIT-35d07f)](LICENSE)
@@ -10,10 +10,21 @@
 
 ---
 
+## Zwei Wege
+
+| Weg | Datei | Was du machst |
+| --- | --- | --- |
+| **Installieren** | [AutoFlicker-Setup-1.1.0.exe](https://github.com/Natrium11-sudo/autoflicker/releases/download/v1.1.0/AutoFlicker-Setup-1.1.0.exe) | Installer starten, durchklicken, fertig. Startmenü-Eintrag und Desktop-Verknüpfung (abwählbar). Keine Admin-Rechte nötig. |
+| **Portabel** | [AutoFlicker-Windows-x64.exe](https://github.com/Natrium11-sudo/autoflicker/releases/latest/download/AutoFlicker-Windows-x64.exe) | Doppelklick auf die Datei. Keine Installation, läuft auch vom USB-Stick. |
+
+**Deinstallieren:** Einstellungen → Apps → Installierte Apps → **AutoFlicker** → Deinstallieren. Deine Einstellungen unter `%APPDATA%\AutoFlicker` bleiben erhalten.
+
+---
+
 ## Sofort loslegen
 
-1. **Herunterladen:** [AutoFlicker-Windows-x64.exe](https://github.com/Natrium11-sudo/autoflicker/releases/latest/download/AutoFlicker-Windows-x64.exe)
-2. **Doppelklick** auf die Datei. Fertig – keine Installation.
+1. **Herunterladen:** [Installer](https://github.com/Natrium11-sudo/autoflicker/releases/download/v1.1.0/AutoFlicker-Setup-1.1.0.exe) oder [portable EXE](https://github.com/Natrium11-sudo/autoflicker/releases/latest/download/AutoFlicker-Windows-x64.exe).
+2. **Starten:** Installer durchklicken oder die portable EXE doppelklicken. Fertig.
 3. **F6** drücken. Es klickt. Nochmal **F6** oder **F8** drücken. Es hört auf.
 
 Mehr musst du nicht wissen. Alles andere ist optional.
@@ -80,6 +91,20 @@ Mehr musst du nicht wissen. Alles andere ist optional.
 
 ---
 
+## Installation und Deinstallation
+
+Der Installer arbeitet **pro Benutzer** und braucht keine Admin-Rechte. Der Standardordner ist `%LOCALAPPDATA%\AutoFlicker`, also zum Beispiel `C:\Users\Jonte\AppData\Local\AutoFlicker`.
+
+- **Sprache:** Deutsch zuerst, Englisch zur Auswahl im Installer.
+- **Desktop-Verknüpfung:** Häkchen im Installer, standardmäßig an.
+- **Startmenü:** Eintrag **AutoFlicker** wird angelegt.
+- **Update:** Eine ältere Version wird ersetzt. Die Einstellungen unter `%APPDATA%\AutoFlicker` bleiben erhalten.
+- **Deinstallation:** Einstellungen → Apps → Installierte Apps → **AutoFlicker** → Deinstallieren. Programm und Verknüpfungen gehen weg, die Einstellungen bleiben liegen.
+
+Wer nichts installieren will, nimmt die portable EXE. Sie speichert ihre Einstellungen im selben Ordner `%APPDATA%\AutoFlicker` und kann jederzeit gelöscht werden.
+
+---
+
 ## Hotkeys
 
 | Taste | Funktion |
@@ -115,7 +140,7 @@ Ein Profil speichert alle Einstellungen und die Sequenz. Praktisch, wenn du für
 
 ## Windows SmartScreen
 
-Die EXE ist nicht signiert (ein Zertifikat kostet Geld pro Jahr). Deshalb warnt Windows beim ersten Start. Das Programm ist harmlos: kein Netzwerk, keine Telemetrie, kein Installer, keine Admin-Rechte.
+Weder die EXE noch der Installer sind signiert (ein Zertifikat kostet Geld pro Jahr). Deshalb warnt Windows beim ersten Start. Das Programm ist harmlos: kein Netzwerk, keine Telemetrie, kein Installer im Hintergrund, keine Admin-Rechte.
 
 So startest du trotzdem:
 
@@ -139,13 +164,14 @@ Wenn dein Browser die Datei blockiert: im Download-Menü **Behalten** wählen.
 
 ## Für Entwickler
 
-Technik: **C# / .NET 8** mit **WPF** (eigene Titelleiste, eigenes Theme-System). Gebaut wird eine einzelne, portable Windows-EXE mit `PublishSingleFile` und `SelfContained` – auf dem Ziel-PC muss nichts installiert werden, auch kein .NET.
+Technik: **C# / .NET 8** mit **WPF** (eigene Titelleiste, eigenes Theme-System). Gebaut wird eine einzelne, portable Windows-EXE mit `PublishSingleFile` und `SelfContained` – auf dem Ziel-PC muss nichts installiert werden, auch kein .NET. Der Installer kommt von **Inno Setup** und installiert pro Benutzer.
 
 ```
-src/AutoFlicker.Core   Logik ohne UI: Intervalle, Limits, Sequenzen, Hotkeys, Themes, Texte, Speicherung
-src/AutoFlicker.App    WPF-Oberfläche, Maus-Eingabe, globale Hotkeys, Tray, Screenshots
+src/AutoFlicker.Core     Logik ohne UI: Intervalle, Limits, Sequenzen, Hotkeys, Themes, Texte, Speicherung
+src/AutoFlicker.App      WPF-Oberfläche, Maus-Eingabe, globale Hotkeys, Tray, Screenshots
+installer/autoflicker.iss  Inno-Setup-Skript für den Installer
 tests/AutoFlicker.Tests  Unit-Tests für die Kernlogik
-tools/IconGen          erzeugt das App-Icon
+tools/IconGen            erzeugt das App-Icon
 ```
 
 ```powershell
@@ -154,7 +180,7 @@ dotnet run --project src/AutoFlicker.App          # nur unter Windows
 dotnet publish src/AutoFlicker.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-Der Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) läuft auf `windows-latest`: Tests, Build, Smoke-Test (startet die EXE und rendert die Screenshots), Release mit der EXE unter dem Tag `v1.0.0`.
+Der Workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) läuft auf `windows-latest`: Tests, Build, Installer mit Inno Setup, Smoke-Test (startet die EXE und rendert die Screenshots), Release mit beiden Dateien unter dem Tag `v1.1.0`.
 
 Der Screenshot-Modus ist eingebaut: `AutoFlicker.exe --screenshots <ordner>` rendert die Oberfläche in allen Themes, ohne dass ein Desktop nötig ist.
 
