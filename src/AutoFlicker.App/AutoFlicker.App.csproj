@@ -1,1 +1,45 @@
-PFByb2plY3QgU2RrPSJNaWNyb3NvZnQuTkVULlNkayI+CgogIDxQcm9wZXJ0eUdyb3VwPgogICAgPE91dHB1dFR5cGU+V2luRXhlPC9PdXRwdXRUeXBlPgogICAgPFRhcmdldEZyYW1ld29yaz5uZXQ4LjAtd2luZG93czwvVGFyZ2V0RnJhbWV3b3JrPgogICAgPFVzZVdQRj50cnVlPC9Vc2VXUEY+CiAgICA8VXNlV2luZG93c0Zvcm1zPnRydWU8L1VzZVdpbmRvd3NGb3Jtcz4KICAgIDxFbmFibGVXaW5kb3dzVGFyZ2V0aW5nPnRydWU8L0VuYWJsZVdpbmRvd3NUYXJnZXRpbmc+CiAgICA8TnVsbGFibGU+ZW5hYmxlPC9OdWxsYWJsZT4KICAgIDxJbXBsaWNpdFVzaW5ncz5lbmFibGU8L0ltcGxpY2l0VXNpbmdzPgogICAgPExhbmdWZXJzaW9uPmxhdGVzdDwvTGFuZ1ZlcnNpb24+CiAgICA8QXNzZW1ibHlOYW1lPkF1dG9GbGlja2VyPC9Bc3NlbWJseU5hbWU+CiAgICA8Um9vdE5hbWVzcGFjZT5BdXRvRmxpY2tlci5BcHA8L1Jvb3ROYW1lc3BhY2U+CiAgICA8UHJvZHVjdD5BdXRvRmxpY2tlcjwvUHJvZHVjdD4KICAgIDxDb21wYW55PkpvbnRlPC9Db21wYW55PgogICAgPEFzc2VtYmx5VmVyc2lvbj4xLjEuMi4wPC9Bc3NlbWJseVZlcnNpb24+CiAgICA8RmlsZVZlcnNpb24+MS4xLjIuMDwvRmlsZVZlcnNpb24+CiAgICA8VmVyc2lvbj4xLjEuMjwvVmVyc2lvbj4KICAgIDxBcHBsaWNhdGlvbkljb24+Li5cLi5cYXNzZXRzXGF1dG9mbGlja2VyLmljbzwvQXBwbGljYXRpb25JY29uPgogICAgPEFwcGxpY2F0aW9uTWFuaWZlc3Q+YXBwLm1hbmlmZXN0PC9BcHBsaWNhdGlvbk1hbmlmZXN0PgogICAgPFNhdGVsbGl0ZVJlc291cmNlTGFuZ3VhZ2VzPmVuO2RlPC9TYXRlbGxpdGVSZXNvdXJjZUxhbmd1YWdlcz4KICAgIDxBcHBsaWNhdGlvbkhpZ2hEcGlNb2RlPlBlck1vbml0b3JWMjwvQXBwbGljYXRpb25IaWdoRHBpTW9kZT4KICA8L1Byb3BlcnR5R3JvdXA+CgogIDwhLS0gUG9ydGFibGUgYnVpbGQ6IG9uZSBleGUsIG5vIGluc3RhbGxhdGlvbiBuZWVkZWQuIC0tPgogIDxQcm9wZXJ0eUdyb3VwIENvbmRpdGlvbj0iJyQoQ29uZmlndXJhdGlvbiknID09ICdSZWxlYXNlJyI+CiAgICA8UnVudGltZUlkZW50aWZpZXI+d2luLXg2NDwvUnVudGltZUlkZW50aWZpZXI+CiAgICA8U2VsZkNvbnRhaW5lZD50cnVlPC9TZWxmQ29udGFpbmVkPgogICAgPFB1Ymxpc2hTaW5nbGVGaWxlPnRydWU8L1B1Ymxpc2hTaW5nbGVGaWxlPgogICAgPEluY2x1ZGVOYXRpdmVMaWJyYXJpZXNGb3JTZWxmRXh0cmFjdD50cnVlPC9JbmNsdWRlTmF0aXZlTGlicmFyaWVzRm9yU2VsZkV4dHJhY3Q+CiAgICA8RW5hYmxlQ29tcHJlc3Npb25JblNpbmdsZUZpbGU+dHJ1ZTwvRW5hYmxlQ29tcHJlc3Npb25JblNpbmdsZUZpbGU+CiAgICA8UHVibGlzaFJlYWR5VG9SdW4+ZmFsc2U8L1B1Ymxpc2hSZWFkeVRvUnVuPgogICAgPERlYnVnVHlwZT5ub25lPC9EZWJ1Z1R5cGU+CiAgPC9Qcm9wZXJ0eUdyb3VwPgoKICA8SXRlbUdyb3VwPgogICAgPCEtLSBLZWVwIFN5c3RlbS5XaW5kb3dzLkZvcm1zIG91dCBvZiB0aGUgZ2xvYmFsIHVzaW5ncyBzbyBXUEYgdHlwZXMgd2luLiAtLT4KICAgIDxVc2luZyBSZW1vdmU9IlN5c3RlbS5XaW5kb3dzLkZvcm1zIiAvPgogIDwvSXRlbUdyb3VwPgoKICA8SXRlbUdyb3VwPgogICAgPFByb2plY3RSZWZlcmVuY2UgSW5jbHVkZT0iLi5cQXV0b0ZsaWNrZXIuQ29yZVxBdXRvRmxpY2tlci5Db3JlLmNzcHJvaiIgLz4KICA8L0l0ZW1Hcm91cD4KCjwvUHJvamVjdD4K
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>AutoFlicker</AssemblyName>
+    <RootNamespace>AutoFlicker.App</RootNamespace>
+    <Product>AutoFlicker</Product>
+    <Company>Jonte</Company>
+    <AssemblyVersion>1.1.2.0</AssemblyVersion>
+    <FileVersion>1.1.2.0</FileVersion>
+    <Version>1.1.2</Version>
+    <ApplicationIcon>..\..\assets\autoflicker.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en;de</SatelliteResourceLanguages>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <!-- Portable build: one exe, no installation needed. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Keep System.Windows.Forms out of the global usings so WPF types win. -->
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AutoFlicker.Core\AutoFlicker.Core.csproj" />
+  </ItemGroup>
+
+</Project>
