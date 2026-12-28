@@ -1,0 +1,15 @@
+<Application x:Class="AutoFlicker.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="clr-namespace:AutoFlicker.App.Resources">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+            <res:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+            <res:BoolToOpacityConverter x:Key="BoolToOpacity" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
