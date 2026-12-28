@@ -2,7 +2,7 @@
 ; Installs per user (no admin rights), keeps the user settings folder untouched.
 
 #define AppName "AutoFlicker"
-#define AppVersion "1.1.0"
+#define AppVersion "1.1.1"
 #define AppPublisher "Jonte"
 #define AppExe "AutoFlicker.exe"
 
@@ -30,7 +30,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 CloseApplications=yes
 RestartApplications=no
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.1.1.0
 VersionInfoProductName={#AppName}
 VersionInfoDescription=AutoFlicker Setup
 

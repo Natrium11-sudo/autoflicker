@@ -10,7 +10,7 @@ namespace AutoFlicker.App;
 
 public partial class App : Application
 {
-    private Mutex? _instanceMutex;
+    private SingleInstance? _singleInstance;
     private static bool _headless;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -42,22 +42,75 @@ public partial class App : Application
             return;
         }
 
-        _instanceMutex = new Mutex(true, "AutoFlicker.SingleInstance", out var isFirstInstance);
-        if (!isFirstInstance)
+        SingleInstance? singleInstance = null;
+        for (var attempt = 0; attempt < 4; attempt++)
         {
-            var settings = new SettingsService().Load();
-            var text = settings.Language == "en"
-                ? "AutoFlicker is already running. Look for the window or the tray icon."
-                : "AutoFlicker läuft schon. Schau nach dem Fenster oder dem Symbol im Infobereich.";
-            MessageBox.Show(text, "AutoFlicker", MessageBoxButton.OK, MessageBoxImage.Information);
+            if (SingleInstance.TryAcquire(out singleInstance)) break;
+
+            var recovery = RecoverRunningInstance();
+            if (recovery == Recovery.Activated)
+            {
+                Shutdown(0);
+                return;
+            }
+            if (recovery == Recovery.Failed)
+            {
+                ShowAlreadyRunningMessage();
+                Shutdown(0);
+                return;
+            }
+
+            // The old process was stopped. Give Windows a moment to release the mutex.
+            Thread.Sleep(300);
+        }
+
+        if (singleInstance is null)
+        {
+            ShowAlreadyRunningMessage();
             Shutdown(0);
             return;
         }
 
+        _singleInstance = singleInstance;
         var viewModel = new MainViewModel(new SettingsService());
         var window = new MainWindow(viewModel);
         MainWindow = window;
+        singleInstance.Listen(window.ShowFromTray);
         window.Show();
+    }
+
+    private enum Recovery
+    {
+        Activated,
+        Restart,
+        Failed,
+    }
+
+    private static Recovery RecoverRunningInstance()
+    {
+        // The first instance may not have created its event yet. Try again.
+        SingleInstance.SignalExisting();
+        var deadline = Environment.TickCount64 + 6000;
+        while (Environment.TickCount64 < deadline)
+        {
+            if (SingleInstance.ActivateExistingWindow()) return Recovery.Activated;
+            if (SingleInstance.WaitForShown(100)) return Recovery.Activated;
+            Thread.Sleep(100);
+        }
+
+        if (SingleInstance.ActivateExistingWindow()) return Recovery.Activated;
+
+        // The old process holds the mutex but has no usable window. Stop it and start again.
+        return SingleInstance.TerminateOtherInstances() ? Recovery.Restart : Recovery.Failed;
+    }
+
+    private static void ShowAlreadyRunningMessage()
+    {
+        var settings = new SettingsService().Load();
+        var text = settings.Language == "en"
+            ? "AutoFlicker is already running, but its window could not be opened. End AutoFlicker in Task Manager, then start it again."
+            : "AutoFlicker läuft schon, aber das Fenster konnte nicht geöffnet werden. Beende AutoFlicker im Task-Manager und starte es neu.";
+        MessageBox.Show(text, "AutoFlicker", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private static void StartScreenshotWatchdog(string folder)
@@ -139,7 +192,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        _instanceMutex?.Dispose();
+        _singleInstance?.Dispose();
         base.OnExit(e);
     }
 }

@@ -4,6 +4,66 @@ namespace AutoFlicker.Tests;
 
 public class WindowBoundsTests
 {
+    private static readonly ScreenArea WorkArea = new(0, 0, 1920, 1080);
+
+    [Theory]
+    [InlineData(-4000.0, 8000.0)]
+    [InlineData(3000.0, 100.0)]
+    [InlineData(100.0, 2000.0)]
+    [InlineData(-150.0, -90.0)]
+    public void WindowOutsideTheWorkArea_IsCentred(double left, double top)
+    {
+        var bounds = WindowPlacement.Fit(left, top, 1220, 820, WorkArea);
+
+        Assert.Equal(350, bounds.Left, 3);
+        Assert.Equal(130, bounds.Top, 3);
+        Assert.Equal(1220, bounds.Width, 3);
+        Assert.Equal(820, bounds.Height, 3);
+    }
+
+    [Fact]
+    public void WindowPartlyOutsideTheWorkArea_IsCentred()
+    {
+        var bounds = WindowPlacement.Fit(1500, 500, 1220, 820, WorkArea);
+
+        Assert.Equal(350, bounds.Left, 3);
+        Assert.Equal(130, bounds.Top, 3);
+    }
+
+    [Fact]
+    public void WindowInsideTheWorkArea_KeepsItsPosition()
+    {
+        var bounds = WindowPlacement.Fit(120, 80, 1220, 820, WorkArea);
+
+        Assert.Equal(120, bounds.Left, 3);
+        Assert.Equal(80, bounds.Top, 3);
+        Assert.Equal(1220, bounds.Width, 3);
+        Assert.Equal(820, bounds.Height, 3);
+    }
+
+    [Fact]
+    public void MissingOrZeroSize_UsesDefaultAndMinimumSize()
+    {
+        var bounds = WindowPlacement.Fit(null, null, 0, 0, WorkArea);
+        Assert.Equal(1220, bounds.Width, 3);
+        Assert.Equal(820, bounds.Height, 3);
+
+        var small = WindowPlacement.Fit(null, null, 200, 200, WorkArea);
+        Assert.Equal(WindowPlacement.MinWidth, small.Width, 3);
+        Assert.Equal(WindowPlacement.MinHeight, small.Height, 3);
+    }
+
+    [Fact]
+    public void WindowLargerThanTheWorkArea_IsShrunkToFit()
+    {
+        var bounds = WindowPlacement.Fit(0, 0, 4000, 3000, WorkArea);
+
+        Assert.Equal(0, bounds.Left, 3);
+        Assert.Equal(0, bounds.Top, 3);
+        Assert.Equal(1920, bounds.Width, 3);
+        Assert.Equal(1080, bounds.Height, 3);
+    }
+
     [Fact]
     public void NonFiniteWindowBounds_AreNotWrittenAsJson()
     {

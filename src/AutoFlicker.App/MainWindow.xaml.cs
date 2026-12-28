@@ -43,25 +43,37 @@ public partial class MainWindow : Window
 
     private void ApplySavedBounds()
     {
-        var settings = _viewModel.Settings;
-        Width = Math.Max(MinWidth, settings.WindowWidth > 200 ? settings.WindowWidth : 1220);
-        Height = Math.Max(MinHeight, settings.WindowHeight > 200 ? settings.WindowHeight : 820);
+        MinWidth = WindowPlacement.MinWidth;
+        MinHeight = WindowPlacement.MinHeight;
+        var work = SystemParameters.WorkArea;
+        var bounds = WindowPlacement.Fit(
+            _viewModel.Settings.WindowLeft,
+            _viewModel.Settings.WindowTop,
+            _viewModel.Settings.WindowWidth,
+            _viewModel.Settings.WindowHeight,
+            new ScreenArea(work.Left, work.Top, work.Width, work.Height));
 
-        if (settings.WindowLeft is { } left && settings.WindowTop is { } top)
-        {
-            var screen = SystemParameters.VirtualScreenLeft;
-            var screenTop = SystemParameters.VirtualScreenTop;
-            var width = SystemParameters.VirtualScreenWidth;
-            var height = SystemParameters.VirtualScreenHeight;
-            var visible = left + 100 > screen && left < screen + width - 100 &&
-                          top + 60 > screenTop && top < screenTop + height - 60;
-            if (visible)
-            {
-                WindowStartupLocation = WindowStartupLocation.Manual;
-                Left = left;
-                Top = top;
-            }
-        }
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = bounds.Left;
+        Top = bounds.Top;
+        Width = bounds.Width;
+        Height = bounds.Height;
+    }
+
+    private void EnsureVisibleOnScreen()
+    {
+        var work = SystemParameters.WorkArea;
+        var bounds = WindowPlacement.Fit(
+            Left,
+            Top,
+            Width,
+            Height,
+            new ScreenArea(work.Left, work.Top, work.Width, work.Height));
+
+        Left = bounds.Left;
+        Top = bounds.Top;
+        Width = bounds.Width;
+        Height = bounds.Height;
     }
 
     private void ApplyRoundedCorners()
@@ -78,13 +90,15 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ShowFromTray()
+    internal void ShowFromTray()
     {
-        Show();
-        WindowState = WindowState.Normal;
+        if (!IsVisible) Show();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        if (WindowState != WindowState.Maximized) EnsureVisibleOnScreen();
         Activate();
         Topmost = true;
         Topmost = _viewModel.TopMost;
+        Focus();
     }
 
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -151,10 +165,18 @@ public partial class MainWindow : Window
             return;
         }
 
-        _viewModel.Settings.WindowLeft = Left;
-        _viewModel.Settings.WindowTop = Top;
-        _viewModel.Settings.WindowWidth = Width;
-        _viewModel.Settings.WindowHeight = Height;
+        var bounds = WindowState == WindowState.Normal
+            ? new Rect(Left, Top, Width, Height)
+            : RestoreBounds;
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Left) && double.IsFinite(bounds.Top))
+        {
+            _viewModel.Settings.WindowLeft = bounds.Left;
+            _viewModel.Settings.WindowTop = bounds.Top;
+        }
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Width) && bounds.Width > 0)
+            _viewModel.Settings.WindowWidth = bounds.Width;
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Height) && bounds.Height > 0)
+            _viewModel.Settings.WindowHeight = bounds.Height;
         _viewModel.SaveNow();
         _viewModel.Dispose();
     }
