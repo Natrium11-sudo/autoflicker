@@ -1,1 +1,47 @@
-dXNpbmcgU3lzdGVtLklPOwoKbmFtZXNwYWNlIEF1dG9GbGlja2VyLkFwcC5TZXJ2aWNlczsKCi8vLyA8c3VtbWFyeT5Xcml0ZXMgc3RhcnR1cCBwcm9ibGVtcyB0byBhIGZpbGUgdGhhdCB0aGUgdXNlciBjYW4gZmluZCBhZ2Fpbi48L3N1bW1hcnk+CmludGVybmFsIHN0YXRpYyBjbGFzcyBTdGFydHVwTG9nCnsKICAgIHB1YmxpYyBzdGF0aWMgc3RyaW5nIFBhdGgKICAgIHsKICAgICAgICBnZXQKICAgICAgICB7CiAgICAgICAgICAgIHZhciBhcHBEYXRhID0gRW52aXJvbm1lbnQuR2V0Rm9sZGVyUGF0aChFbnZpcm9ubWVudC5TcGVjaWFsRm9sZGVyLkFwcGxpY2F0aW9uRGF0YSk7CiAgICAgICAgICAgIGlmIChzdHJpbmcuSXNOdWxsT3JXaGl0ZVNwYWNlKGFwcERhdGEpKSBhcHBEYXRhID0gQXBwQ29udGV4dC5CYXNlRGlyZWN0b3J5OwogICAgICAgICAgICByZXR1cm4gU3lzdGVtLklPLlBhdGguQ29tYmluZShhcHBEYXRhLCAiQXV0b0ZsaWNrZXIiLCAic3RhcnR1cC5sb2ciKTsKICAgICAgICB9CiAgICB9CgogICAgcHVibGljIHN0YXRpYyB2b2lkIFdyaXRlKEV4Y2VwdGlvbiBleGNlcHRpb24pCiAgICB7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICB2YXIgZGlyZWN0b3J5ID0gU3lzdGVtLklPLlBhdGguR2V0RGlyZWN0b3J5TmFtZShQYXRoKTsKICAgICAgICAgICAgaWYgKCFzdHJpbmcuSXNOdWxsT3JFbXB0eShkaXJlY3RvcnkpKSBEaXJlY3RvcnkuQ3JlYXRlRGlyZWN0b3J5KGRpcmVjdG9yeSk7CiAgICAgICAgICAgIEZpbGUuQXBwZW5kQWxsVGV4dChQYXRoLAogICAgICAgICAgICAgICAgJCJbe0RhdGVUaW1lLk5vdzp5eXl5LU1NLWRkIEhIOm1tOnNzfV0ge2V4Y2VwdGlvbn17RW52aXJvbm1lbnQuTmV3TGluZX17RW52aXJvbm1lbnQuTmV3TGluZX0iKTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIC8vIFRoZSBsb2cgaXMgYSBoZWxwLCBub3QgYSByZWFzb24gdG8gZmFpbCBhZ2Fpbi4KICAgICAgICB9CiAgICB9CgogICAgcHVibGljIHN0YXRpYyB2b2lkIFdyaXRlKHN0cmluZyBtZXNzYWdlKQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgdmFyIGRpcmVjdG9yeSA9IFN5c3RlbS5JTy5QYXRoLkdldERpcmVjdG9yeU5hbWUoUGF0aCk7CiAgICAgICAgICAgIGlmICghc3RyaW5nLklzTnVsbE9yRW1wdHkoZGlyZWN0b3J5KSkgRGlyZWN0b3J5LkNyZWF0ZURpcmVjdG9yeShkaXJlY3RvcnkpOwogICAgICAgICAgICBGaWxlLkFwcGVuZEFsbFRleHQoUGF0aCwKICAgICAgICAgICAgICAgICQiW3tEYXRlVGltZS5Ob3c6eXl5eS1NTS1kZCBISDptbTpzc31dIHttZXNzYWdlfXtFbnZpcm9ubWVudC5OZXdMaW5lfXtFbnZpcm9ubWVudC5OZXdMaW5lfSIpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uKQogICAgICAgIHsKICAgICAgICAgICAgLy8gVGhlIGxvZyBpcyBhIGhlbHAsIG5vdCBhIHJlYXNvbiB0byBmYWlsIGFnYWluLgogICAgICAgIH0KICAgIH0KfQo=
+using System.IO;
+
+namespace AutoFlicker.App.Services;
+
+/// <summary>Writes startup problems to a file that the user can find again.</summary>
+internal static class StartupLog
+{
+    public static string Path
+    {
+        get
+        {
+            var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+            if (string.IsNullOrWhiteSpace(appData)) appData = AppContext.BaseDirectory;
+            return System.IO.Path.Combine(appData, "AutoFlicker", "startup.log");
+        }
+    }
+
+    public static void Write(Exception exception)
+    {
+        try
+        {
+            var directory = System.IO.Path.GetDirectoryName(Path);
+            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+            File.AppendAllText(Path,
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {exception}{Environment.NewLine}{Environment.NewLine}");
+        }
+        catch (Exception)
+        {
+            // The log is a help, not a reason to fail again.
+        }
+    }
+
+    public static void Write(string message)
+    {
+        try
+        {
+            var directory = System.IO.Path.GetDirectoryName(Path);
+            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
+            File.AppendAllText(Path,
+                $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {message}{Environment.NewLine}{Environment.NewLine}");
+        }
+        catch (Exception)
+        {
+            // The log is a help, not a reason to fail again.
+        }
+    }
+}

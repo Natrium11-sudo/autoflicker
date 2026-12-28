@@ -1,1 +1,358 @@
-dXNpbmcgU3lzdGVtLkRpYWdub3N0aWNzOwp1c2luZyBTeXN0ZW0uSU87CnVzaW5nIFN5c3RlbS5SdW50aW1lLkludGVyb3BTZXJ2aWNlczsKdXNpbmcgU3lzdGVtLlRleHQ7CnVzaW5nIFN5c3RlbS5UaHJlYWRpbmc7CnVzaW5nIFN5c3RlbS5XaW5kb3dzOwpuYW1lc3BhY2UgQXV0b0ZsaWNrZXIuQXBwLlNlcnZpY2VzOwoKLy8vIDxzdW1tYXJ5PgovLy8gT25lIGluc3RhbmNlIHBlciB1c2VyIHNlc3Npb24uIEEgc2Vjb25kIHN0YXJ0IGFza3MgdGhlIGZpcnN0IGluc3RhbmNlIHRvCi8vLyBzaG93IGl0cyB3aW5kb3cuIElmIG5vIHdpbmRvdyBjYW4gYmUgYnJvdWdodCBiYWNrLCB0aGUgc3RhbGUgcHJvY2VzcyBpcwovLy8gc3RvcHBlZCBzbyB0aGUgbmV3IHN0YXJ0IGNhbiB0YWtlIG92ZXIuIEFsbCBvcGVyYXRpb25zIGZhaWwgb3BlbjogY2FsbGVycwovLy8gbXVzdCBuZXZlciBiZSBibG9ja2VkIGJ5IGFuIGV4Y2VwdGlvbiBoZXJlLgovLy8gPC9zdW1tYXJ5PgppbnRlcm5hbCBzZWFsZWQgY2xhc3MgU2luZ2xlSW5zdGFuY2UgOiBJRGlzcG9zYWJsZQp7CiAgICBwcml2YXRlIGNvbnN0IHN0cmluZyBNdXRleE5hbWUgPSBAIkxvY2FsXEF1dG9GbGlja2VyLlNpbmdsZUluc3RhbmNlIjsKICAgIHByaXZhdGUgY29uc3Qgc3RyaW5nIFNob3dFdmVudE5hbWUgPSBAIkxvY2FsXEF1dG9GbGlja2VyLlNob3dXaW5kb3ciOwogICAgcHJpdmF0ZSBjb25zdCBzdHJpbmcgU2hvd25FdmVudE5hbWUgPSBAIkxvY2FsXEF1dG9GbGlja2VyLldpbmRvd1Nob3duIjsKCiAgICBwcml2YXRlIGNvbnN0IGludCBTd1Jlc3RvcmUgPSA5OwogICAgcHJpdmF0ZSBjb25zdCBpbnQgU3dTaG93ID0gNTsKICAgIHByaXZhdGUgY29uc3QgdWludCBTd3BOb1NpemUgPSAweDAwMDE7CiAgICBwcml2YXRlIGNvbnN0IHVpbnQgU3dwTm9Nb3ZlID0gMHgwMDAyOwogICAgcHJpdmF0ZSBjb25zdCB1aW50IFN3cFNob3dXaW5kb3cgPSAweDAwNDA7CgogICAgcHJpdmF0ZSByZWFkb25seSBNdXRleCBfbXV0ZXg7CiAgICBwcml2YXRlIHJlYWRvbmx5IGludCBfb3duZXJUaHJlYWRJZDsKICAgIHByaXZhdGUgcmVhZG9ubHkgRXZlbnRXYWl0SGFuZGxlIF9zaG93RXZlbnQ7CiAgICBwcml2YXRlIHJlYWRvbmx5IEV2ZW50V2FpdEhhbmRsZSBfc2hvd25FdmVudDsKICAgIHByaXZhdGUgUmVnaXN0ZXJlZFdhaXRIYW5kbGU/IF93YWl0OwogICAgcHJpdmF0ZSBBY3Rpb24/IF9zaG93SGFuZGxlcjsKICAgIHByaXZhdGUgYm9vbCBfZGlzcG9zZWQ7CgogICAgcHJpdmF0ZSBTaW5nbGVJbnN0YW5jZShNdXRleCBtdXRleCkKICAgIHsKICAgICAgICBfbXV0ZXggPSBtdXRleDsKICAgICAgICBfb3duZXJUaHJlYWRJZCA9IEVudmlyb25tZW50LkN1cnJlbnRNYW5hZ2VkVGhyZWFkSWQ7CiAgICAgICAgX3Nob3dFdmVudCA9IG5ldyBFdmVudFdhaXRIYW5kbGUoZmFsc2UsIEV2ZW50UmVzZXRNb2RlLkF1dG9SZXNldCwgU2hvd0V2ZW50TmFtZSk7CiAgICAgICAgX3Nob3duRXZlbnQgPSBuZXcgRXZlbnRXYWl0SGFuZGxlKGZhbHNlLCBFdmVudFJlc2V0TW9kZS5BdXRvUmVzZXQsIFNob3duRXZlbnROYW1lKTsKICAgIH0KCiAgICBwdWJsaWMgc3RhdGljIGJvb2wgVHJ5QWNxdWlyZShvdXQgU2luZ2xlSW5zdGFuY2U/IGluc3RhbmNlKQogICAgewogICAgICAgIGluc3RhbmNlID0gbnVsbDsKICAgICAgICBNdXRleD8gbXV0ZXggPSBudWxsOwogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgbXV0ZXggPSBuZXcgTXV0ZXgoZmFsc2UsIE11dGV4TmFtZSk7CiAgICAgICAgICAgIHZhciBhY3F1aXJlZCA9IGZhbHNlOwogICAgICAgICAgICB0cnkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgYWNxdWlyZWQgPSBtdXRleC5XYWl0T25lKDApOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhdGNoIChBYmFuZG9uZWRNdXRleEV4Y2VwdGlvbikKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgLy8gVGhlIG9sZCBvd25lciBkaWVkLiBPd25lcnNoaXAgaXMgZ3JhbnRlZCB0byB0aGlzIHRocmVhZC4KICAgICAgICAgICAgICAgIGFjcXVpcmVkID0gdHJ1ZTsKICAgICAgICAgICAgfQoKICAgICAgICAgICAgaWYgKCFhY3F1aXJlZCkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgbXV0ZXguRGlzcG9zZSgpOwogICAgICAgICAgICAgICAgbXV0ZXggPSBudWxsOwogICAgICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgICAgICB9CgogICAgICAgICAgICBpbnN0YW5jZSA9IG5ldyBTaW5nbGVJbnN0YW5jZShtdXRleCk7CiAgICAgICAgICAgIG11dGV4ID0gbnVsbDsgLy8gb3duZXJzaGlwIHRyYW5zZmVycmVkCiAgICAgICAgICAgIHJldHVybiB0cnVlOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4KQogICAgICAgIHsKICAgICAgICAgICAgU3RhcnR1cExvZy5Xcml0ZShleCk7CiAgICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICAgICAgZmluYWxseQogICAgICAgIHsKICAgICAgICAgICAgbXV0ZXg/LkRpc3Bvc2UoKTsKICAgICAgICB9CiAgICB9CgogICAgcHVibGljIHZvaWQgTGlzdGVuKEFjdGlvbiBzaG93KQogICAgewogICAgICAgIF9zaG93SGFuZGxlciA9IHNob3c7CiAgICAgICAgdHJ5CiAgICAgICAgewogICAgICAgICAgICBfd2FpdCA9IFRocmVhZFBvb2wuUmVnaXN0ZXJXYWl0Rm9yU2luZ2xlT2JqZWN0KAogICAgICAgICAgICAgICAgX3Nob3dFdmVudCwKICAgICAgICAgICAgICAgIChfLCBfKSA9PgogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIHZhciBoYW5kbGVyID0gX3Nob3dIYW5kbGVyOwogICAgICAgICAgICAgICAgICAgIGlmIChoYW5kbGVyIGlzIG51bGwpIHJldHVybjsKICAgICAgICAgICAgICAgICAgICB0cnkKICAgICAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgICAgIEFwcGxpY2F0aW9uLkN1cnJlbnQ/LkRpc3BhdGNoZXIuQmVnaW5JbnZva2UobmV3IEFjdGlvbigoKSA9PgogICAgICAgICAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBpZiAoX2Rpc3Bvc2VkKSByZXR1cm47CiAgICAgICAgICAgICAgICAgICAgICAgICAgICB0cnkKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBoYW5kbGVyKCk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgICAgICAgICBmaW5hbGx5CiAgICAgICAgICAgICAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdHJ5IHsgX3Nob3duRXZlbnQuU2V0KCk7IH0gY2F0Y2ggKEV4Y2VwdGlvbiBleCkgeyBTdGFydHVwTG9nLldyaXRlKGV4KTsgfQogICAgICAgICAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgICAgICB9KSk7CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgICAgIGNhdGNoIChJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uKQogICAgICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICAgICAgLy8gVGhlIGFwcCBpcyBzaHV0dGluZyBkb3duLgogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4KQogICAgICAgICAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICAgICAgICAgU3RhcnR1cExvZy5Xcml0ZShleCk7CiAgICAgICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgIG51bGwsCiAgICAgICAgICAgICAgICBUaW1lb3V0LkluZmluaXRlLAogICAgICAgICAgICAgICAgZmFsc2UpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4KQogICAgICAgIHsKICAgICAgICAgICAgU3RhcnR1cExvZy5Xcml0ZShleCk7CiAgICAgICAgfQogICAgfQoKICAgIC8vLyA8c3VtbWFyeT5Bc2tzIGEgcnVubmluZyBpbnN0YW5jZSB0byBzaG93IGl0cyB3aW5kb3cuPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBib29sIFNpZ25hbEV4aXN0aW5nKCkKICAgIHsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHVzaW5nIHZhciBzaG93ID0gRXZlbnRXYWl0SGFuZGxlLk9wZW5FeGlzdGluZyhTaG93RXZlbnROYW1lKTsKICAgICAgICAgICAgc2hvdy5TZXQoKTsKICAgICAgICAgICAgcmV0dXJuIHRydWU7CiAgICAgICAgfQogICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXgpCiAgICAgICAgewogICAgICAgICAgICBTdGFydHVwTG9nLldyaXRlKGV4KTsKICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgIH0KICAgIH0KCiAgICAvLy8gPHN1bW1hcnk+V2FpdHMgdW50aWwgdGhlIHJ1bm5pbmcgaW5zdGFuY2Ugc2F5cyB0aGF0IGl0IHNob3dlZCB0aGUgd2luZG93Ljwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgYm9vbCBXYWl0Rm9yU2hvd24oaW50IG1pbGxpc2Vjb25kcykKICAgIHsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHVzaW5nIHZhciBzaG93biA9IEV2ZW50V2FpdEhhbmRsZS5PcGVuRXhpc3RpbmcoU2hvd25FdmVudE5hbWUpOwogICAgICAgICAgICByZXR1cm4gc2hvd24uV2FpdE9uZShtaWxsaXNlY29uZHMpOwogICAgICAgIH0KICAgICAgICBjYXRjaCAoRXhjZXB0aW9uIGV4KQogICAgICAgIHsKICAgICAgICAgICAgU3RhcnR1cExvZy5Xcml0ZShleCk7CiAgICAgICAgICAgIHJldHVybiBmYWxzZTsKICAgICAgICB9CiAgICB9CgogICAgLy8vIDxzdW1tYXJ5PkZpbmRzIHRoZSBtYWluIHdpbmRvdyBvZiBhbm90aGVyIEF1dG9GbGlja2VyIHByb2Nlc3MgYW5kIGJyaW5ncyBpdCB0byB0aGUgZnJvbnQuPC9zdW1tYXJ5PgogICAgcHVibGljIHN0YXRpYyBib29sIEFjdGl2YXRlRXhpc3RpbmdXaW5kb3coKQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgdmFyIHdpbmRvdyA9IEZpbmRNYWluV2luZG93KCk7CiAgICAgICAgICAgIGlmICh3aW5kb3cgPT0gSW50UHRyLlplcm8pIHJldHVybiBmYWxzZTsKCiAgICAgICAgICAgIFNob3dXaW5kb3cod2luZG93LCBTd1Jlc3RvcmUpOwogICAgICAgICAgICBTaG93V2luZG93KHdpbmRvdywgU3dTaG93KTsKICAgICAgICAgICAgU2V0V2luZG93UG9zKHdpbmRvdywgSW50UHRyLlplcm8sIDAsIDAsIDAsIDAsIFN3cE5vTW92ZSB8IFN3cE5vU2l6ZSB8IFN3cFNob3dXaW5kb3cpOwoKICAgICAgICAgICAgdmFyIGZvcmVncm91bmQgPSBHZXRGb3JlZ3JvdW5kV2luZG93KCk7CiAgICAgICAgICAgIHZhciBmb3JlZ3JvdW5kVGhyZWFkID0gZm9yZWdyb3VuZCA9PSBJbnRQdHIuWmVybyA/IDAgOiBHZXRXaW5kb3dUaHJlYWRQcm9jZXNzSWQoZm9yZWdyb3VuZCwgb3V0IF8pOwogICAgICAgICAgICB2YXIgdGFyZ2V0VGhyZWFkID0gR2V0V2luZG93VGhyZWFkUHJvY2Vzc0lkKHdpbmRvdywgb3V0IF8pOwogICAgICAgICAgICB2YXIgYXR0YWNoZWQgPSBmYWxzZTsKICAgICAgICAgICAgaWYgKGZvcmVncm91bmRUaHJlYWQgIT0gMCAmJiB0YXJnZXRUaHJlYWQgIT0gMCAmJiBmb3JlZ3JvdW5kVGhyZWFkICE9IHRhcmdldFRocmVhZCkKICAgICAgICAgICAgICAgIGF0dGFjaGVkID0gQXR0YWNoVGhyZWFkSW5wdXQoZm9yZWdyb3VuZFRocmVhZCwgdGFyZ2V0VGhyZWFkLCB0cnVlKTsKCiAgICAgICAgICAgIFNldEZvcmVncm91bmRXaW5kb3cod2luZG93KTsKICAgICAgICAgICAgQnJpbmdXaW5kb3dUb3Aod2luZG93KTsKICAgICAgICAgICAgU2V0Rm9jdXMod2luZG93KTsKCiAgICAgICAgICAgIGlmIChhdHRhY2hlZCkgQXR0YWNoVGhyZWFkSW5wdXQoZm9yZWdyb3VuZFRocmVhZCwgdGFyZ2V0VGhyZWFkLCBmYWxzZSk7CiAgICAgICAgICAgIHJldHVybiBJc1dpbmRvd1Zpc2libGUod2luZG93KTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleCkKICAgICAgICB7CiAgICAgICAgICAgIFN0YXJ0dXBMb2cuV3JpdGUoZXgpOwogICAgICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgICAgfQogICAgfQoKICAgIC8vLyA8c3VtbWFyeT5TdG9wcyBvbGQgQXV0b0ZsaWNrZXIgcHJvY2Vzc2VzIHRoYXQgaG9sZCB0aGUgbXV0ZXggYnV0IHNob3cgbm8gd2luZG93Ljwvc3VtbWFyeT4KICAgIHB1YmxpYyBzdGF0aWMgYm9vbCBUZXJtaW5hdGVPdGhlckluc3RhbmNlcygpCiAgICB7CiAgICAgICAgdmFyIGN1cnJlbnQgPSBQcm9jZXNzLkdldEN1cnJlbnRQcm9jZXNzKCk7CiAgICAgICAgdmFyIGtpbGxlZCA9IGZhbHNlOwoKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIGZvcmVhY2ggKHZhciBwcm9jZXNzIGluIFByb2Nlc3MuR2V0UHJvY2Vzc2VzQnlOYW1lKGN1cnJlbnQuUHJvY2Vzc05hbWUpKQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICBpZiAocHJvY2Vzcy5JZCA9PSBjdXJyZW50LklkKSBjb250aW51ZTsKICAgICAgICAgICAgICAgIHRyeQogICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgIHByb2Nlc3MuS2lsbCgpOwogICAgICAgICAgICAgICAgICAgIGtpbGxlZCA9IHRydWU7CiAgICAgICAgICAgICAgICAgICAgcHJvY2Vzcy5XYWl0Rm9yRXhpdCgzMDAwKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXgpCiAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgU3RhcnR1cExvZy5Xcml0ZShleCk7CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBmaW5hbGx5CiAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgdHJ5IHsgcHJvY2Vzcy5EaXNwb3NlKCk7IH0gY2F0Y2ggKEV4Y2VwdGlvbiBleCkgeyBTdGFydHVwTG9nLldyaXRlKGV4KTsgfQogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXgpCiAgICAgICAgewogICAgICAgICAgICBTdGFydHVwTG9nLldyaXRlKGV4KTsKICAgICAgICB9CiAgICAgICAgZmluYWxseQogICAgICAgIHsKICAgICAgICAgICAgdHJ5IHsgY3VycmVudC5EaXNwb3NlKCk7IH0gY2F0Y2ggKEV4Y2VwdGlvbiBleCkgeyBTdGFydHVwTG9nLldyaXRlKGV4KTsgfQogICAgICAgIH0KCiAgICAgICAgcmV0dXJuIGtpbGxlZDsKICAgIH0KCiAgICBwcml2YXRlIHN0YXRpYyBJbnRQdHIgRmluZE1haW5XaW5kb3coKQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgdmFyIGZvdW5kID0gSW50UHRyLlplcm87CiAgICAgICAgICAgIEVudW1XaW5kb3dzKCh3aW5kb3csIF8pID0+CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIGlmICghSXNBdXRvRmxpY2tlcldpbmRvdyh3aW5kb3cpKSByZXR1cm4gdHJ1ZTsKICAgICAgICAgICAgICAgIGZvdW5kID0gd2luZG93OwogICAgICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgICAgICB9LCBJbnRQdHIuWmVybyk7CiAgICAgICAgICAgIHJldHVybiBmb3VuZDsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleCkKICAgICAgICB7CiAgICAgICAgICAgIFN0YXJ0dXBMb2cuV3JpdGUoZXgpOwogICAgICAgICAgICByZXR1cm4gSW50UHRyLlplcm87CiAgICAgICAgfQogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGJvb2wgSXNBdXRvRmxpY2tlcldpbmRvdyhJbnRQdHIgd2luZG93KQogICAgewogICAgICAgIHRyeQogICAgICAgIHsKICAgICAgICAgICAgR2V0V2luZG93VGhyZWFkUHJvY2Vzc0lkKHdpbmRvdywgb3V0IHZhciBwcm9jZXNzSWQpOwogICAgICAgICAgICBpZiAocHJvY2Vzc0lkID09IDApIHJldHVybiBmYWxzZTsKCiAgICAgICAgICAgIHRyeQogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICB1c2luZyB2YXIgcHJvY2VzcyA9IFByb2Nlc3MuR2V0UHJvY2Vzc0J5SWQoKGludClwcm9jZXNzSWQpOwogICAgICAgICAgICAgICAgaWYgKHByb2Nlc3MuSWQgPT0gRW52aXJvbm1lbnQuUHJvY2Vzc0lkKSByZXR1cm4gZmFsc2U7CiAgICAgICAgICAgICAgICBpZiAoIXN0cmluZy5FcXVhbHMvcHJvY2Vzcy5Qcm9jZXNzTmFtZSwgIkF1dG9GbGlja2VyIiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsSWdub3JlQ2FzZSkpCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGNhdGNoIChFeGNlcHRpb24gZXggd2hlbiBleCBpcyBBcmd1bWVudEV4Y2VwdGlvbiBvciBJbnZhbGlkT3BlcmF0aW9uRXhjZXB0aW9uIG9yIFN5c3RlbS5Db21wb25lbnRNb2RlbC5XaW4zMkV4Y2VwdGlvbikKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgcmV0dXJuIGZhbHNlOwogICAgICAgICAgICB9CgogICAgICAgICAgICB2YXIgdGl0bGUgPSBuZXcgU3RyaW5nQnVpbGRlcigyNTYpOwogICAgICAgICAgICBHZXRXaW5kb3dUZXh0KHdpbmRvdywgdGl0bGUsIHRpdGxlLkNhcGFjaXR5KTsKICAgICAgICAgICAgaWYgKCFzdHJpbmcuRXF1YWxzKHRpdGxlLlRvU3RyaW5nKCksICJBdXRvRmxpY2tlciIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkpIHJldHVybiBmYWxzZTsKCiAgICAgICAgICAgIHZhciBjbGFzc05hbWUgPSBuZXcgU3RyaW5nQnVpbGRlcigyNTYpOwogICAgICAgICAgICBHZXRDbGFzc05hbWUod2luZG93LCBjbGFzc05hbWUsIGNsYXNzTmFtZS5DYXBhY2l0eSk7CiAgICAgICAgICAgIHJldHVybiBjbGFzc05hbWUuVG9TdHJpbmcoKS5TdGFydHNXaXRoKCJId25kV3JhcHBlciIsIFN0cmluZ0NvbXBhcmlzb24uT3JkaW5hbCkgfHwKICAgICAgICAgICAgICAgY2xhc3NOYW1lLlRvU3RyaW5nKCkuU3RhcnRzV2l0aCgiV2luZG93IiwgU3RyaW5nQ29tcGFyaXNvbi5PcmRpbmFsKTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleCkKICAgICAgICB7CiAgICAgICAgICAgIFN0YXJ0dXBMb2cuV3JpdGUoZXgpOwogICAgICAgICAgICByZXR1cm4gZmFsc2U7CiAgICAgICAgfQogICAgfQoKICAgIHB1YmxpYyB2b2lkIERpc3Bvc2UoKQogICAgewogICAgICAgIGlmIChfZGlzcG9zZWQpIHJldHVybjsKICAgICAgICBfZGlzcG9zZWQgPSB0cnVlOwoKICAgICAgICB0cnkgeyBfd2FpdD8uVW5yZWdpc3RlcihudWxsKTsgfSBjYXRjaCAoRXhjZXB0aW9uIGV4KSB7IFN0YXJ0dXBMb2cuV3JpdGUoZXgpOyB9CiAgICAgICAgdHJ5IHsgX3Nob3dFdmVudC5EaXNwb3NlKCk7IH0gY2F0Y2ggKEV4Y2VwdGlvbiBleCkgeyBTdGFydHVwTG9nLldyaXRlKGV4KTsgfQogICAgICAgIHRyeSB7IF9zaG93bkV2ZW50LkRpc3Bvc2UoKTsgfSBjYXRjaCAoRXhjZXB0aW9uIGV4KSB7IFN0YXJ0dXBMb2cuV3JpdGUoZXgpOyB9CgogICAgICAgIC8vIFJlbGVhc2UgdGhlIG11dGV4IG9ubHkgb24gdGhlIHRocmVhZCB0aGF0IGFjcXVpcmVkIGl0LgogICAgICAgIGlmIChFbnZpcm9ubWVudC5DdXJyZW50TWFuYWdlZFRocmVhZElkID09IF9vd25lclRocmVhZElkKQogICAgICAgIHsKICAgICAgICAgICAgdHJ5CiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIF9tdXRleC5SZWxlYXNlTXV0ZXgoKTsKICAgICAgICAgICAgfQogICAgICAgICAgICBjYXRjaCAoQXBwbGljYXRpb25FeGNlcHRpb24pCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIC8vIFRoZSBtdXRleCB3YXMgYWxyZWFkeSByZWxlYXNlZC4KICAgICAgICAgICAgfQogICAgICAgICAgICBjYXRjaCAoT2JqZWN0RGlzcG9zZWREeGNlcHRpb24pCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgIC8vIEFscmVhZHkgZGlzcG9zZWQuCiAgICAgICAgICAgIH0KICAgICAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbiBleCkKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgU3RhcnR1cExvZy5Xcml0ZShleCk7CiAgICAgICAgICAgIH0KICAgICAgICB9CgogICAgICAgIHRyeSB7IF9tdXRleC5EaXNwb3NlKCk7IH0gY2F0Y2ggKEV4Y2VwdGlvbiBleCkgeyBTdGFydHVwTG9nLldyaXRlKGV4KTsgfQogICAgfQoKICAgIHByaXZhdGUgZGVsZWdhdGUgYm9vbCBFbnVtV2luZG93c1Byb2MoSW50UHRyIHdpbmRvdywgSW50UHRyIHBhcmFtZXRlcik7CgogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQogICAgcHJpdmF0ZSBzdGF0aWMgZXh0ZXJuIGJvb2wgRW51bVdpbmRvd3MoRW51bVdpbmRvd3NQcm9jIGNhbGxiYWNrLCBJbnRQdHIgcGFyYW1ldGVyKTsKCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIildCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gdWludCBHZXRXaW5kb3dUaHJlYWRQcm9jZXNzSWQoSW50UHRyIHdpbmRvdywgb3V0IHVpbnQgcHJvY2Vzc0lkKTsKCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIiwgQ2hhclNldCA9IENoYXJTZXQuVW5pY29kZSldCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gaW50IEdldFdpbmRvd1RleHQoSW50UHRyIHdpbmRvdywgU3RyaW5nQnVpbGRlciB0ZXh0LCBpbnQgY291bnQpOwoKICAgIFtEbGxJbXBvcnQoInVzZXIzMi5kbGwiLCBDaGFyU2V0ID0gQ2hhclNldC5Vbmljb2RlKV0KICAgIHByaXZhdGUgc3RhdGljIGV4dGVybiBpbnQgR2V0Q2xhc3NOYW1lKEludFB0ciB3aW5kb3csIFN0cmluZ0J1aWxkZXIgdGV4dCwgaW50IGNvdW50KTsKCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIildCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gYm9vbCBTaG93V2luZG93KEludFB0ciB3aW5kb3csIGludCBjb21tYW5kKTsKCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIildCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gYm9vbCBJc1dpbmRvd1Zpc2libGUoSW50UHRyIHdpbmRvdyk7CgogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQogICAgcHJpdmF0ZSBzdGF0aWMgZXh0ZXJuIGJvb2wgU2V0Rm9yZWdyb3VuZFdpbmRvdyhJbnRQdHIgd2luZG93KTsKCiAgICBbRGxsSW1wb3J0KCJ1c2VyMzIuZGxsIildCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gYm9vbCBCcmluZ1dpbmRvd1RvVG9wKEludFB0ciB3aW5kb3cpOwoKICAgIFtEbGxJbXBvcnQoInVzZXIzMi5kbGwiKV0KICAgIHByaXZhdGUgc3RhdGljIGV4dGVybiBJbnRQdHIgU2V0Rm9jdXMoSW50UHRyIHdpbmRvdyk7CgogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQogICAgcHJpdmF0ZSBzdGF0aWMgZXh0ZXJuIEludFB0ciBHZXRGb3JlZ3JvdW5kV2luZG93KCk7CgogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQogICAgcHJpdmF0ZSBzdGF0aWMgZXh0ZXJuIGJvb2wgQXR0YWNoVGhyZWFkSW5wdXQodWludCBhdHRhY2hGcm9tLCB1aW50IGF0dGFjaFRvLCBib29sIGF0dGFjaCk7CgogICAgW0RsbEltcG9ydCgidXNlcjMyLmRsbCIpXQogICAgcHJpdmF0ZSBzdGF0aWMgZXh0ZXJuIGJvb2wgU2V0V2luZG93UG9zKAogICAgICAgIEludFB0ciB3aW5kb3csIEludFB0ciBpbnNlcnRBZnRlciwKICAgICAgICBpbnQgeCwgaW50IHksIGludCB3aWR0aCwgaW50IGhlaWdodCwgdWludCBmbGFncyk7Cn0K
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using System.Windows;
+namespace AutoFlicker.App.Services;
+
+/// <summary>
+/// One instance per user session. A second start asks the first instance to
+/// show its window. If no window can be brought back, the stale process is
+/// stopped so the new start can take over. All operations fail open: callers
+/// must never be blocked by an exception here.
+/// </summary>
+internal sealed class SingleInstance : IDisposable
+{
+    private const string MutexName = @"Local\AutoFlicker.SingleInstance";
+    private const string ShowEventName = @"Local\AutoFlicker.ShowWindow";
+    private const string ShownEventName = @"Local\AutoFlicker.WindowShown";
+
+    private const int SwRestore = 9;
+    private const int SwShow = 5;
+    private const uint SwpNoSize = 0x0001;
+    private const uint SwpNoMove = 0x0002;
+    private const uint SwpShowWindow = 0x0040;
+
+    private readonly Mutex _mutex;
+    private readonly int _ownerThreadId;
+    private readonly EventWaitHandle _showEvent;
+    private readonly EventWaitHandle _shownEvent;
+    private RegisteredWaitHandle? _wait;
+    private Action? _showHandler;
+    private bool _disposed;
+
+    private SingleInstance(Mutex mutex)
+    {
+        _mutex = mutex;
+        _ownerThreadId = Environment.CurrentManagedThreadId;
+        _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
+        _shownEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShownEventName);
+    }
+
+    public static bool TryAcquire(out SingleInstance? instance)
+    {
+        instance = null;
+        Mutex? mutex = null;
+        try
+        {
+            mutex = new Mutex(false, MutexName);
+            var acquired = false;
+            try
+            {
+                acquired = mutex.WaitOne(0);
+            }
+            catch (AbandonedMutexException)
+            {
+                // The old owner died. Ownership is granted to this thread.
+                acquired = true;
+            }
+
+            if (!acquired)
+            {
+                mutex.Dispose();
+                mutex = null;
+                return false;
+            }
+
+            instance = new SingleInstance(mutex);
+            mutex = null; // ownership transferred
+            return true;
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+            return false;
+        }
+        finally
+        {
+            mutex?.Dispose();
+        }
+    }
+
+    public void Listen(Action show)
+    {
+        _showHandler = show;
+        try
+        {
+            _wait = ThreadPool.RegisterWaitForSingleObject(
+                _showEvent,
+                (_, _) =>
+                {
+                    var handler = _showHandler;
+                    if (handler is null) return;
+                    try
+                    {
+                        Application.Current?.Dispatcher.BeginInvoke(new Action(() =>
+                        {
+                            if (_disposed) return;
+                            try
+                            {
+                                handler();
+                            }
+                            finally
+                            {
+                                try { _shownEvent.Set(); } catch (Exception ex) { StartupLog.Write(ex); }
+                            }
+                        }));
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // The app is shutting down.
+                    }
+                    catch (Exception ex)
+                    {
+                        StartupLog.Write(ex);
+                    }
+                },
+                null,
+                Timeout.Infinite,
+                false);
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+        }
+    }
+
+    /// <summary>Asks a running instance to show its window.</summary>
+    public static bool SignalExisting()
+    {
+        try
+        {
+            using var show = EventWaitHandle.OpenExisting(ShowEventName);
+            show.Set();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+            return false;
+        }
+    }
+
+    /// <summary>Waits until the running instance says that it showed the window.</summary>
+    public static bool WaitForShown(int milliseconds)
+    {
+        try
+        {
+            using var shown = EventWaitHandle.OpenExisting(ShownEventName);
+            return shown.WaitOne(milliseconds);
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+            return false;
+        }
+    }
+
+    /// <summary>Finds the main window of another AutoFlicker process and brings it to the front.</summary>
+    public static bool ActivateExistingWindow()
+    {
+        try
+        {
+            var window = FindMainWindow();
+            if (window == IntPtr.Zero) return false;
+
+            ShowWindow(window, SwRestore);
+            ShowWindow(window, SwShow);
+            SetWindowPos(window, IntPtr.Zero, 0, 0, 0, 0, SwpNoMove | SwpNoSize | SwpShowWindow);
+
+            var foreground = GetForegroundWindow();
+            var foregroundThread = foreground == IntPtr.Zero ? 0 : GetWindowThreadProcessId(foreground, out _);
+            var targetThread = GetWindowThreadProcessId(window, out _);
+            var attached = false;
+            if (foregroundThread != 0 && targetThread != 0 && foregroundThread != targetThread)
+                attached = AttachThreadInput(foregroundThread, targetThread, true);
+
+            SetForegroundWindow(window);
+            BringWindowToTop(window);
+            SetFocus(window);
+
+            if (attached) AttachThreadInput(foregroundThread, targetThread, false);
+            return IsWindowVisible(window);
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+            return false;
+        }
+    }
+
+    /// <summary>Stops old AutoFlicker processes that hold the mutex but show no window.</summary>
+    public static bool TerminateOtherInstances()
+    {
+        var current = Process.GetCurrentProcess();
+        var killed = false;
+
+        try
+        {
+            foreach (var process in Process.GetProcessesByName(current.ProcessName))
+            {
+                if (process.Id == current.Id) continue;
+                try
+                {
+                    process.Kill();
+                    killed = true;
+                    process.WaitForExit(3000);
+                }
+                catch (Exception ex)
+                {
+                    StartupLog.Write(ex);
+                }
+                finally
+                {
+                    try { process.Dispose(); } catch (Exception ex) { StartupLog.Write(ex); }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+        }
+        finally
+        {
+            try { current.Dispose(); } catch (Exception ex) { StartupLog.Write(ex); }
+        }
+
+        return killed;
+    }
+
+    private static IntPtr FindMainWindow()
+    {
+        try
+        {
+            var found = IntPtr.Zero;
+            EnumWindows((window, _) =>
+            {
+                if (!IsAutoFlickerWindow(window)) return true;
+                found = window;
+                return false;
+            }, IntPtr.Zero);
+            return found;
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+            return IntPtr.Zero;
+        }
+    }
+
+    private static bool IsAutoFlickerWindow(IntPtr window)
+    {
+        try
+        {
+            GetWindowThreadProcessId(window, out var processId);
+            if (processId == 0) return false;
+
+            try
+            {
+                using var process = Process.GetProcessById((int)processId);
+                if (process.Id == Environment.ProcessId) return false;
+                if (!string.Equals(process.ProcessName, "AutoFlicker", StringComparison.OrdinalIgnoreCase))
+                    return false;
+            }
+            catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
+            {
+                return false;
+            }
+
+            var title = new StringBuilder(256);
+            GetWindowText(window, title, title.Capacity);
+            if (!string.Equals(title.ToString(), "AutoFlicker", StringComparison.Ordinal)) return false;
+
+            var className = new StringBuilder(256);
+            GetClassName(window, className, className.Capacity);
+            return className.ToString().StartsWith("HwndWrapper", StringComparison.Ordinal) ||
+                   className.ToString().StartsWith("Window", StringComparison.Ordinal);
+        }
+        catch (Exception ex)
+        {
+            StartupLog.Write(ex);
+            return false;
+        }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+
+        try { _wait?.Unregister(null); } catch (Exception ex) { StartupLog.Write(ex); }
+        try { _showEvent.Dispose(); } catch (Exception ex) { StartupLog.Write(ex); }
+        try { _shownEvent.Dispose(); } catch (Exception ex) { StartupLog.Write(ex); }
+
+        // Release the mutex only on the thread that acquired it.
+        if (Environment.CurrentManagedThreadId == _ownerThreadId)
+        {
+            try
+            {
+                _mutex.ReleaseMutex();
+            }
+            catch (ApplicationException)
+            {
+                // The mutex was already released.
+            }
+            catch (ObjectDisposedException)
+            {
+                // Already disposed.
+            }
+            catch (Exception ex)
+            {
+                StartupLog.Write(ex);
+            }
+        }
+
+        try { _mutex.Dispose(); } catch (Exception ex) { StartupLog.Write(ex); }
+    }
+
+    private delegate bool EnumWindowsProc(IntPtr window, IntPtr parameter);
+
+    [DllImport("user32.dll")]
+    private static extern bool EnumWindows(EnumWindowsProc callback, IntPtr parameter);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetWindowText(IntPtr window, StringBuilder text, int count);
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetClassName(IntPtr window, StringBuilder text, int count);
+
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr window, int command);
+
+    [DllImport("user32.dll")]
+    private static extern bool IsWindowVisible(IntPtr window);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr window);
+
+    [DllImport("user32.dll")]
+    private static extern bool BringWindowToTop(IntPtr window);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SetFocus(IntPtr window);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern bool AttachThreadInput(uint attachFrom, uint attachTo, bool attach);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetWindowPos(
+        IntPtr window, IntPtr insertAfter,
+        int x, int y, int width, int height, uint flags);
+}

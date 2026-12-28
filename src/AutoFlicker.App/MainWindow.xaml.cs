@@ -1,1 +1,193 @@
-dXNpbmcgU3lzdGVtLkNvbXBvbmVudE1vZGVsOwp1c2luZyBTeXN0ZW0uUnVudGltZS5JbnRlcm9wU2VydmljZXM7CnVzaW5nIFN5c3RlbS5XaW5kb3dzOwp1c2luZyBTeXN0ZW0uV2luZG93cy5Db250cm9sczsKdXNpbmcgU3lzdGVtLldpbmRvd3MuSW5wdXQ7CnVzaW5nIFN5c3RlbS5XaW5kb3dzLkludGVyb3A7CnVzaW5nIEF1dG9GbGlja2VyLkFwcC5WaWV3TW9kZWxzOwp1c2luZyBBdXRvRmxpY2tlci5Db3JlOwoKbmFtZXNwYWNlIEF1dG9GbGlja2VyLkFwcDsKCnB1YmxpYyBwYXJ0aWFsIGNsYXNzIE1haW5XaW5kb3cgOiBXaW5kb3cKewogICAgcHJpdmF0ZSBjb25zdCBpbnQgRHdtd2FXaW5kb3dDb3JuZXJQcmVmZXJlbmNlID0gMzM7CgogICAgcHJpdmF0ZSByZWFkb25seSBNYWluVmlld01vZGVsIF92aWV3TW9kZWw7CiAgICBwcml2YXRlIGJvb2wgX2ZvcmNlQ2xvc2U7CgogICAgcHVibGljIE1haW5XaW5kb3coTWFpblZpZXdNb2RlbCB2aWV3TW9kZWwpCiAgICB7CiAgICAgICAgX3ZpZXdNb2RlbCA9IHZpZXdNb2RlbDsKICAgICAgICBJbml0aWFsaXplQ29tcG9uZW50KCk7CiAgICAgICAgRGF0YUNvbnRleHQgPSB2aWV3TW9kZWw7CiAgICAgICAgQXBwbHlTYXZlZEJvdW5kcygpOwoKICAgICAgICB2aWV3TW9kZWwuU2hvd1dpbmRvd1JlcXVlc3RlZCArPSBTaG93RnJvbVRyYXk7CiAgICAgICAgdmlld01vZGVsLkV4aXRSZXF1ZXN0ZWQgKz0gKCkgPT4KICAgICAgICB7CiAgICAgICAgICAgIF9mb3JjZUNsb3NlID0gdHJ1ZTsKICAgICAgICAgICAgQ2xvc2UoKTsKICAgICAgICB9OwogICAgICAgIHZpZXdNb2RlbC5Ub3BNb3N0Q2hhbmdlZCArPSB2YWx1ZSA9PiBUb3Btb3N0ID0gdmFsdWU7CgogICAgICAgIFNvdXJjZUluaXRpYWxpemVkICs9IChfLCBfKSA9PiBBcHBseVJvdW5kZWRDb3JuZXJzKCk7CiAgICAgICAgTG9hZGVkICs9IChfLCBfKSA9PgogICAgICAgIHsKICAgICAgICAgICAgTWF4SGVpZ2h0ID0gU3lzdGVtUGFyYW1ldGVycy5NYXhpbWl6ZWRQcmltYXJ5U2NyZWVuSGVpZ2h0OwogICAgICAgICAgICBNYXhXaWR0aCA9IFN5c3RlbVBhcmFtZXRlcnMuTWF4aW1pemVkUHJpbWFyeVNjcmVlbldpZHRoOwogICAgICAgICAgICBUb3Btb3N0ID0gdmlld01vZGVsLlRvcE1vc3Q7CiAgICAgICAgfTsKICAgICAgICBDbG9zaW5nICs9IE9uQ2xvc2luZzsKICAgIH0KCiAgICBwcml2YXRlIHZvaWQgQXBwbHlTYXZlZEJvdW5kcygpCiAgICB7CiAgICAgICAgdmFyIHdvcmsgPSBTeXN0ZW1QYXJhbWV0ZXJzLldvcmtBcmVhOwogICAgICAgIEFwcGx5TWluaW11bVNpemUod29yayk7CiAgICAgICAgdmFyIGJvdW5kcyA9IFdpbmRvd1BsYWNlbWVudC5GaXQoCiAgICAgICAgICAgIF92aWV3TW9kZWwuU2V0dGluZ3MuV2luZG93TGVmdCwKICAgICAgICAgICAgX3ZpZXdNb2RlbC5TZXR0aW5ncy5XaW5kb3dUb3AsCiAgICAgICAgICAgIF92aWV3TW9kZWwuU2V0dGluZ3MuV2luZG93V2lkdGgsCiAgICAgICAgICAgIF92aWV3TW9kZWwuU2V0dGluZ3MuV2luZG93SGVpZ2h0LAogICAgICAgICAgICBuZXcgU2NyZWVuQXJlYSh3b3JrLkxlZnQsIHdvcmsuVG9wLCB3b3JrLldpZHRoLCB3b3JrLkhlaWdodCkpOwoKICAgICAgICBXaW5kb3dTdGFydHVwTG9jYXRpb24gPSBXaW5kb3dTdGFydHVwTG9jYXRpb24uTWFudWFsOwogICAgICAgIExlZnQgPSBib3VuZHMuTGVmdDsKICAgICAgICBUb3AgPSBib3VuZHMuVG9wOwogICAgICAgIFdpZHRoID0gYm91bmRzLldpZHRoOwogICAgICAgIEhlaWdodCA9IGJvdW5kcy5IZWlnaHQ7CiAgICB9CgogICAgcHJpdmF0ZSB2b2lkIEVuc3VyZVZpc2libGVPblNjcmVlbigpCiAgICB7CiAgICAgICAgdmFyIHdvcmsgPSBTeXN0ZW1QYXJhbWV0ZXJzLldvcmtBcmVhOwogICAgICAgIEFwcGx5TWluaW11bVNpemUod29yayk7CiAgICAgICAgdmFyIGJvdW5kcyA9IFdpbmRvd1BsYWNlbWVudC5GaXQoCiAgICAgICAgICAgIExlZnQsCiAgICAgICAgICAgIFRvcCwKICAgICAgICAgICAgV2lkdGgsCiAgICAgICAgICAgIEhlaWdodCwKICAgICAgICAgICAgbmV3IFNjcmVlbkFyZWEod29yay5MZWZ0LCB3b3JrLlRvcCwgd29yay5XaWR0aCwgd29yay5IZWlnaHQpKTsKCiAgICAgICAgTGVmdCA9IGJvdW5kcy5MZWZ0OwogICAgICAgIFRvcCA9IGJvdW5kcy5Ub3A7CiAgICAgICAgV2lkdGggPSBib3VuZHMuV2lkdGg7CiAgICAgICAgSGVpZ2h0ID0gYm91bmRzLkhlaWdodDsKICAgIH0KCiAgICBwcml2YXRlIHZvaWQgQXBwbHlNaW5pbXVtU2l6ZShSZWN0IHdvcmspCiAgICB7CiAgICAgICAgLy8gT24gdmVyeSBzbWFsbCBvciBoaWdobHkgc2NhbGVkIHNjcmVlbnMgdGhlIHdpbmRvdyBtdXN0IHN0aWxsIGZpdC4KICAgICAgICBNaW5XaWR0aCA9IE1hdGguTWluKFdpbmRvd1BsYWNlbWVudC5NaW5XaWR0aCwgd29yay5XaWR0aCk7CiAgICAgICAgTWluSGVpZ2h0ID0gTWF0aC5NaW4oV2luZG93UGxhY2VtZW50Lk1pbkhlaWdodCwgd29yay5IZWlnaHQpOwogICAgfQoKICAgIHByaXZhdGUgdm9pZCBBcHBseVJvdW5kZWRDb3JuZXJzKCkKICAgIHsKICAgICAgICB0cnkKICAgICAgICB7CiAgICAgICAgICAgIHZhciBoYW5kbGUgPSBuZXcgV2luZG93SW50ZXJvcEhlbHBlcih0aGlzKS5IYW5kbGU7CiAgICAgICAgICAgIHZhciBwcmVmZXJlbmNlID0gMjsgLy8gRFdNV0NQX1JPVU5ECiAgICAgICAgICAgIER3bVNldFdpbmRvd0F0dHJpYnV0ZShoYW5kbGUsIER3bXdhV2luZG93Q29ybmVyUHJlZmVyZW5jZSwgcmVmIHByZWZlcmVuY2UsIHNpemVvZihpbnQpKTsKICAgICAgICB9CiAgICAgICAgY2F0Y2ggKEV4Y2VwdGlvbikKICAgICAgICB7CiAgICAgICAgICAgIC8vIFdpbmRvd3MgMTAgaGFzIHNxdWFyZSBjb3JuZXJzLiBUaGF0IGlzIGZpbmUuCiAgICAgICAgfQogICAgfQoKICAgIGludGVybmFsIHZvaWQgU2hvd0Zyb21UcmF5KCkKICAgIHsKICAgICAgICBpZiAoIUlzVmlzaWJsZSkgU2hvdygpOwogICAgICAgIGlmIChXaW5kb3dTdGF0ZSA9PSBXaW5kb3dTdGF0ZS5NaW5pbWl6ZWQpIFdpbmRvd1N0YXRlID0gV2luZG93U3RhdGUuTm9ybWFsOwogICAgICAgIGlmIChXaW5kb3dTdGF0ZSAhPSBXaW5kb3dTdGF0ZS5NYXhpbWl6ZWQpIEVuc3VyZVZpc2libGVPblNjcmVlbigpOwogICAgICAgIEFjdGl2YXRlKCk7CiAgICAgICAgVG9wbW9zdCA9IHRydWU7CiAgICAgICAgVG9wbW9zdCA9IF92aWV3TW9kZWwuVG9wTW9zdDsKICAgICAgICBGb2N1cygpOwogICAgfQoKICAgIHByaXZhdGUgdm9pZCBUaXRsZUJhcl9Nb3VzZUxlZnRCdXR0b25Eb3duKG9iamVjdCBzZW5kZXIsIE1vdXNlQnV0dG9uRXZlbnRBcmdzIGUpCiAgICB7CiAgICAgICAgaWYgKHNlbmRlciBpcyBub3QgVGV4dEJveCBib3gpIHJldHVybjsKICAgICAgICBlLkhhbmRsZWQgPSB0cnVlOwoKICAgICAgICB2YXIga2V5ID0gZS5LZXkgPT0gS2V5LlN5c3RlbSA/IGUuU3lzdGVtS2V5IDogZS5LZXk7CiAgICAgICAgaWYgKGtleSBpcyBLZXkuTGVmdEN0cmwgb3IgS2V5LlJpZ2h0Q3RybCBvciBLZXkuTGVmdEFsdCBvciBLZXkuUmlnaHRBbHQgb3IgS2V5LkxlZnRTaGlmdCBvciBLZXkuUmlnaHRTaGlmdAogICAgICAgICAgICBvciBLZXkuTFdpbiBvciBLZXkuUldpbiBvciBLZXkuTm9uZSkKICAgICAgICAgICAgcmV0dXJuOwoKICAgICAgICBpZiAoa2V5ID09IEtleS5Fc2NhcGUpCiAgICAgICAgewogICAgICAgICAgICBLZXlib2FyZC5DbGVhckZvY3VzKCk7CiAgICAgICAgICAgIHJldHVybjsKICAgICAgICB9CgogICAgICAgIHZhciB2aXJ0dWFsS2V5ID0gS2V5SW50ZXJvcC5WaXJ0dWFsS2V5RnJvbUtleShrZXkpOwogICAgICAgIGlmICh2aXJ0dWFsS2V5ID09IDApIHJldHVybjsKCiAgICAgICAgdmFyIG1vZGlmaWVycyA9IEtleWJvYXJkLk1vZGlmaWVyczsKICAgICAgICB2YXIgaG90a2V5ID0gbmV3IEhvdGtleSgKICAgICAgICAgICAgdmlydHVhbEtleSwKICAgICAgICAgICAgbW9kaWZpZXJzLkhhc0ZsYWcoTW9kaWZpZXJLZXlzLkNvbnRyb2wpLAogICAgICAgICAgICBtb2RpZmllcnMuSGFzRmxhZyhNb2RpZmllcktleXMuQWx0KSwKICAgICAgICAgICAgbW9kaWZpZXJzLkhhc0ZsYWcoTW9kaWZpZXJLZXlzLlNoaWZ0KSwKICAgICAgICAgICAgbW9kaWZpZXJzLkhhc0ZsYWcoTW9kaWZpZXJLZXlzLldpbmRvd3MpKTsKCiAgICAgICAgaWYgKF92aWV3TW9kZWwuVHJ5U2V0SG90a2V5KGJveC5UYWcgYXMgc3RyaW5nID8/ICJzdGFydCIsIGhvdGtleSkpCiAgICAgICAgICAgIEtleWJvYXJkLkNsZWFyRm9jdXMoKTsKICAgIH0KCiAgICBwcml2YXRlIHZvaWQgT25DbG9zaW5nKG9iamVjdD8gc2VuZGVyLCBDYW5jZWxFdmVudEFyZ3MgZSkKICAgIHsKICAgICAgICBpZiAoIV9mb3JjZUNsb3NlICYmIF92aWV3TW9kZWwuU2V0dGluZ3MuVHJheUVuYWJsZWQgJiYgX3ZpZXdNb2RlbC5Jc1J1bm5pbmcpCiAgICAgICAgewogICAgICAgICAgICBlLkNhbmNlbCA9IHRydWU7CiAgICAgICAgICAgIEhpZGUoKTsKICAgICAgICAgICAgX3ZpZXdNb2RlbC5Ob3RpZnlUcmF5QmFsbG9vbignKTsKICAgICAgICAgICAgcmV0dXJuOwogICAgICAgIH0KCiAgICAgICAgdmFyIGJvdW5kcyA9IFdpbmRvd1N0YXRlID09IFdpbmRvd1N0YXRlLk5vcm1hbAogICAgICAgICAgICA/IG5ldyBSZWN0KExlZnQsIFRvcCwgV2lkdGgsIEhlaWdodCkKICAgICAgICAgICAgOiBSZXN0b3JlQm91bmRzOwogICAgICAgIGlmICghYm91bmRzLklzRW1wdHkgJiYgZG91YmxlLklzRmluaXRlKGJvdW5kcy5MZWZ0KSAmJiBkb3VibGUuSXNGaW5pdGUoYm91bmRzLlRvcCkpCiAgICAgICAgewogICAgICAgICAgICBfdmlld01vZGVsLlNldHRpbmdzLldpbmRvd0xlZnQgPSBib3VuZHMuTGVmdDsKICAgICAgICAgICAgX3ZpZXdNb2RlbC5TZXR0aW5ncy5XaW5kb3dUb3AgPSBib3VuZHMuVG9wOwogICAgICAgIH0KICAgICAgICBpZiAoIWJvdW5kcy5Jc0VtcHR5ICYmIGRvdWJsZS5Jc0Zpbml0ZShib3VuZHMuV2lkdGgpICYmIGJvdW5kcy5XaWR0aCA+IDApCiAgICAgICAgICAgIF92aWV3TW9kZWwuU2V0dGluZ3MuV2luZG93V2lkdGggPSBib3VuZHMuV2lkdGg7CiAgICAgICAgaWYgKCFib3VuZHMuSXNFbXB0eSAmJiBkb3VibGUuSXNGaW5pdGUoYm91bmRzLkhlaWdodCkgJiYgYm91bmRzLkhlaWdodCA+IDApCiAgICAgICAgICAgIF92aWV3TW9kZWwuU2V0dGluZ3MuV2luZG93SGVpZ2h0ID0gYm91bmRzLkhlaWdodDsKICAgICAgICBfdmlld01vZGVsLlNhdmVOb3coKTsKICAgICAgICBfdmlld01vZGVsLkRpc3Bvc2UoKTsKICAgIH0KCiAgICBbRGxsSW1wb3J0KCJkd21hcGkuZGxsIildCiAgICBwcml2YXRlIHN0YXRpYyBleHRlcm4gaW50IER3bVNldFdpbmRvd0F0dHJpYnV0ZShJbnRQdHIgaHduZCwgaW50IGF0dHJpYnV0ZSwgcmVmIGludCB2YWx1ZSwgaW50IHNpemUpOwp9Cg==
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
+using AutoFlicker.App.ViewModels;
+using AutoFlicker.Core;
+
+namespace AutoFlicker.App;
+
+public partial class MainWindow : Window
+{
+    private const int DwmwaWindowCornerPreference = 33;
+
+    private readonly MainViewModel _viewModel;
+    private bool _forceClose;
+
+    public MainWindow(MainViewModel viewModel)
+    {
+        _viewModel = viewModel;
+        InitializeComponent();
+        DataContext = viewModel;
+        ApplySavedBounds();
+
+        viewModel.ShowWindowRequested += ShowFromTray;
+        viewModel.ExitRequested += () =>
+        {
+            _forceClose = true;
+            Close();
+        };
+        viewModel.TopMostChanged += value => Topmost = value;
+
+        SourceInitialized += (_, _) => ApplyRoundedCorners();
+        Loaded += (_, _) =>
+        {
+            MaxHeight = SystemParameters.MaximizedPrimaryScreenHeight;
+            MaxWidth = SystemParameters.MaximizedPrimaryScreenWidth;
+            Topmost = viewModel.TopMost;
+        };
+        Closing += OnClosing;
+    }
+
+    private void ApplySavedBounds()
+    {
+        var work = SystemParameters.WorkArea;
+        ApplyMinimumSize(work);
+        var bounds = WindowPlacement.Fit(
+            _viewModel.Settings.WindowLeft,
+            _viewModel.Settings.WindowTop,
+            _viewModel.Settings.WindowWidth,
+            _viewModel.Settings.WindowHeight,
+            new ScreenArea(work.Left, work.Top, work.Width, work.Height));
+
+        WindowStartupLocation = WindowStartupLocation.Manual;
+        Left = bounds.Left;
+        Top = bounds.Top;
+        Width = bounds.Width;
+        Height = bounds.Height;
+    }
+
+    private void EnsureVisibleOnScreen()
+    {
+        var work = SystemParameters.WorkArea;
+        ApplyMinimumSize(work);
+        var bounds = WindowPlacement.Fit(
+            Left,
+            Top,
+            Width,
+            Height,
+            new ScreenArea(work.Left, work.Top, work.Width, work.Height));
+
+        Left = bounds.Left;
+        Top = bounds.Top;
+        Width = bounds.Width;
+        Height = bounds.Height;
+    }
+
+    private void ApplyMinimumSize(Rect work)
+    {
+        // On very small or highly scaled screens the window must still fit.
+        MinWidth = Math.Min(WindowPlacement.MinWidth, work.Width);
+        MinHeight = Math.Min(WindowPlacement.MinHeight, work.Height);
+    }
+
+    private void ApplyRoundedCorners()
+    {
+        try
+        {
+            var handle = new WindowInteropHelper(this).Handle;
+            var preference = 2; // DWMWCP_ROUND
+            DwmSetWindowAttribute(handle, DwmwaWindowCornerPreference, ref preference, sizeof(int));
+        }
+        catch (Exception)
+        {
+            // Windows 10 has square corners. That is fine.
+        }
+    }
+
+    internal void ShowFromTray()
+    {
+        if (!IsVisible) Show();
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        if (WindowState != WindowState.Maximized) EnsureVisibleOnScreen();
+        Activate();
+        Topmost = true;
+        Topmost = _viewModel.TopMost;
+        Focus();
+    }
+
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState != MouseButtonState.Pressed) return;
+        if (e.ClickCount == 2)
+        {
+            WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+            return;
+        }
+
+        try
+        {
+            DragMove();
+        }
+        catch (InvalidOperationException)
+        {
+            // DragMove can throw when the mouse button was released very early.
+        }
+    }
+
+    private void Minimize_Click(object sender, MouseButtonEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Close_Click(object sender, MouseButtonEventArgs e) => Close();
+
+    private void HotkeyBox_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (sender is not TextBox box) return;
+        e.Handled = true;
+
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+        if (key is Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt or Key.LeftShift or Key.RightShift
+            or Key.LWin or Key.RWin or Key.None)
+            return;
+
+        if (key == Key.Escape)
+        {
+            Keyboard.ClearFocus();
+            return;
+        }
+
+        var virtualKey = KeyInterop.VirtualKeyFromKey(key);
+        if (virtualKey == 0) return;
+
+        var modifiers = Keyboard.Modifiers;
+        var hotkey = new Hotkey(
+            virtualKey,
+            modifiers.HasFlag(ModifierKeys.Control),
+            modifiers.HasFlag(ModifierKeys.Alt),
+            modifiers.HasFlag(ModifierKeys.Shift),
+            modifiers.HasFlag(ModifierKeys.Windows));
+
+        if (_viewModel.TrySetHotkey(box.Tag as string ?? "start", hotkey))
+            Keyboard.ClearFocus();
+    }
+
+    private void OnClosing(object? sender, CancelEventArgs e)
+    {
+        if (!_forceClose && _viewModel.Settings.TrayEnabled && _viewModel.IsRunning)
+        {
+            e.Cancel = true;
+            Hide();
+            _viewModel.NotifyTrayBalloon();
+            return;
+        }
+
+        var bounds = WindowState == WindowState.Normal
+            ? new Rect(Left, Top, Width, Height)
+            : RestoreBounds;
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Left) && double.IsFinite(bounds.Top))
+        {
+            _viewModel.Settings.WindowLeft = bounds.Left;
+            _viewModel.Settings.WindowTop = bounds.Top;
+        }
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Width) && bounds.Width > 0)
+            _viewModel.Settings.WindowWidth = bounds.Width;
+        if (!bounds.IsEmpty && double.IsFinite(bounds.Height) && bounds.Height > 0)
+            _viewModel.Settings.WindowHeight = bounds.Height;
+        _viewModel.SaveNow();
+        _viewModel.Dispose();
+    }
+
+    [DllImport("dwmapi.dll")]
+    private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
+}
