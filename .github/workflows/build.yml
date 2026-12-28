@@ -1,0 +1,114 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows build, tests, portable exe
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Show SDK version
+        run: dotnet --version
+
+      - name: Unit tests (core logic)
+        run: dotnet test tests/AutoFlicker.Tests/AutoFlicker.Tests.csproj -c Release --logger "console;verbosity=normal"
+
+      - name: Publish portable single-file exe
+        run: >
+          dotnet publish src/AutoFlicker.App/AutoFlicker.App.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -o publish
+
+      - name: Name the release file
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "publish/AutoFlicker.exe")) { throw "AutoFlicker.exe was not built" }
+          Copy-Item "publish/AutoFlicker.exe" "publish/AutoFlicker-Windows-x64.exe" -Force
+          $file = Get-Item "publish/AutoFlicker-Windows-x64.exe"
+          "EXE size: {0:N1} MB" -f ($file.Length / 1MB)
+          Get-FileHash "publish/AutoFlicker-Windows-x64.exe" -Algorithm SHA256 | Format-List
+
+      - name: Smoke test and screenshots
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path screenshots | Out-Null
+          $exe = Join-Path $PWD "publish/AutoFlicker.exe"
+          $outDir = Join-Path $PWD "screenshots"
+          $stdout = Join-Path $PWD "screenshot-out.txt"
+          $stderr = Join-Path $PWD "screenshot-error.txt"
+          $process = Start-Process -FilePath $exe -ArgumentList @("--screenshots", $outDir) -PassThru `
+            -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          if (-not $process.WaitForExit(180000)) {
+            $process.Kill()
+            throw "The app did not finish the screenshot mode in 3 minutes."
+          }
+          if (Test-Path $stdout) { Get-Content $stdout }
+          if (Test-Path $stderr) { Get-Content $stderr }
+          if ($process.ExitCode -ne 0) { throw "The app exited with code $($process.ExitCode)." }
+          $files = Get-ChildItem screenshots -Filter *.png
+          if ($files.Count -lt 5) { throw "Only $($files.Count) screenshots were written." }
+          $files | ForEach-Object { "{0}: {1:N0} bytes" -f $_.Name, $_.Length }
+
+      - name: Upload portable exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoFlicker-Windows-x64
+          path: publish/AutoFlicker-Windows-x64.exe
+          if-no-files-found: error
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/*.png
+          if-no-files-found: warn
+
+      - name: Commit screenshots
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          if (git diff --cached --quiet) {
+            "Screenshots are unchanged."
+          } else {
+            git commit -m "docs: update screenshots [skip ci]"
+            git push
+          }
+
+      - name: Publish GitHub release v1.0.0
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: AutoFlicker 1.0.0
+          body_path: .github/release-notes.md
+          files: publish/AutoFlicker-Windows-x64.exe
+          make_latest: true
+          fail_on_unmatched_files: true

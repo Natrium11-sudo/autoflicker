@@ -1,0 +1,141 @@
+name: Import source and release
+
+# One-time bootstrap: this workflow unpacks the project source from the
+# .bootstrap parts, commits it to main and then builds, tests and releases
+# the portable exe. It deletes itself in the same commit.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    name: Import project source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Unpack and commit source
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -d .bootstrap ]; then
+            echo "Nothing to import - the source is already in the repo."
+            exit 0
+          fi
+
+          cat .bootstrap/source.tar.xz.b64.part* > /tmp/source.tar.xz.b64
+          base64 -d /tmp/source.tar.xz.b64 > /tmp/source.tar.xz
+          echo "9a851c784a73279108f980216a192435c5d55982053bc17a342410238ea950fc  /tmp/source.tar.xz" > /tmp/expected.sha
+          sha256sum -c /tmp/expected.sha
+
+          tar -xJf /tmp/source.tar.xz -C .
+          rm -rf .bootstrap
+          rm -f .github/workflows/bootstrap.yml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "feat: import AutoFlicker 1.0.0 source"
+          git push origin HEAD:main
+
+  windows:
+    name: Windows build, tests, portable exe
+    needs: import
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Unit tests (core logic)
+        run: dotnet test tests/AutoFlicker.Tests/AutoFlicker.Tests.csproj -c Release --logger "console;verbosity=normal"
+
+      - name: Publish portable single-file exe
+        run: >
+          dotnet publish src/AutoFlicker.App/AutoFlicker.App.csproj
+          -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -o publish
+
+      - name: Name the release file
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "publish/AutoFlicker.exe")) { throw "AutoFlicker.exe was not built" }
+          Copy-Item "publish/AutoFlicker.exe" "publish/AutoFlicker-Windows-x64.exe" -Force
+          $file = Get-Item "publish/AutoFlicker-Windows-x64.exe"
+          "EXE size: {0:N1} MB" -f ($file.Length / 1MB)
+
+      - name: Smoke test and screenshots
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path screenshots | Out-Null
+          $exe = Join-Path $PWD "publish/AutoFlicker.exe"
+          $outDir = Join-Path $PWD "screenshots"
+          $stdout = Join-Path $PWD "screenshot-out.txt"
+          $stderr = Join-Path $PWD "screenshot-error.txt"
+          $process = Start-Process -FilePath $exe -ArgumentList @("--screenshots", $outDir) -PassThru `
+            -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+          if (-not $process.WaitForExit(180000)) {
+            $process.Kill()
+            throw "The app did not finish the screenshot mode in 3 minutes."
+          }
+          if (Test-Path $stdout) { Get-Content $stdout }
+          if (Test-Path $stderr) { Get-Content $stderr }
+          if ($process.ExitCode -ne 0) { throw "The app exited with code $($process.ExitCode)." }
+          $files = Get-ChildItem screenshots -Filter *.png
+          if ($files.Count -lt 5) { throw "Only $($files.Count) screenshots were written." }
+          $files | ForEach-Object { "{0}: {1:N0} bytes" -f $_.Name, $_.Length }
+
+      - name: Upload portable exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: AutoFlicker-Windows-x64
+          path: publish/AutoFlicker-Windows-x64.exe
+          if-no-files-found: error
+
+      - name: Commit screenshots
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots
+          if (git diff --cached --quiet) {
+            "Screenshots are unchanged."
+          } else {
+            git commit -m "docs: add screenshots [skip ci]"
+            git push
+          }
+
+      - name: Publish GitHub release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: AutoFlicker 1.0.0
+          body_path: .github/release-notes.md
+          files: publish/AutoFlicker-Windows-x64.exe
+          make_latest: true
+          fail_on_unmatched_files: true
